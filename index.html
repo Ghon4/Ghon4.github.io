@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement;r.classList.add('js');r.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';r.setAttribute('data-theme',t);}catch(e){}try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var skip=/(?:^|[?&])reveal=all(?:&|$)/.test(location.search);if(!rm&&!skip)r.classList.add('intro-pending');else r.classList.add('intro-done');}catch(e){r.classList.add('intro-done');}})();</script>
-<link rel="stylesheet" href="assets/css/style.css?v=13">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohamed Ghoniem", "jobTitle": "Senior Mobile Engineer (Flutter)", "url": "https://ghon4.github.io/", "email": "mailto:mohamed.maher.ghoniem@gmail.com", "telephone": "+201159480900", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Menoufia University"}, "knowsLanguage": ["Arabic", "English"], "knowsAbout": ["Flutter", "Dart", "iOS", "Android", "BLoC", "Riverpod", "Clean Architecture", "CI/CD", "Mobile app development"], "sameAs": ["https://www.linkedin.com/in/mohamed-ghoniem/", "https://github.com/Ghon4"], "worksFor": {"@type": "Organization", "name": "Al Rajhi Takaful"}}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
       <a class="brand" href="#top" aria-label="Mohamed Ghoniem, back to top"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span></a>
       <div class="nav-links-wrap">
         <span class="nav-indicator" aria-hidden="true"></span>
-        <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="https://ghon4.github.io/ai-projects/">AI work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
       </div>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
@@ -71,7 +71,7 @@
         </button>
       </div>
     </nav>
-    <div class="mobile-menu" id="mobile-menu"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+    <div class="mobile-menu" id="mobile-menu"><a href="#about">About</a><a href="#projects">Projects</a><a href="https://ghon4.github.io/ai-projects/">AI work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
   </div>
 </header>
 
@@ -277,6 +277,31 @@
   </div>
 </section>
 
+<section id="ai" aria-labelledby="ai-title">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">AI work</span><h2 id="ai-title">Three AI systems, built end to end</h2>
+      <p>Apart from the client apps: a summarizer that runs on the phone, a document service that answers only from its sources and cites them, and an agent that can create one GitHub issue and nothing else until a person approves. Free-tier models, and an eval or an attack suite behind each one.</p></div>
+    <ul class="ai-grid reveal">
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/on-device-summary/">
+        <span class="ai-tag">01 · On-device</span>
+        <strong>On-device summary</strong>
+        <span>Flutter and ML Kit GenAI, with a cloud fallback that stays off until you turn it on. 97 tests, 15.5 s to the card.</span>
+      </a></li>
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">
+        <span class="ai-tag">02 · Retrieval</span>
+        <strong>Document chat</strong>
+        <span>FastAPI, pgvector and Gemini. Every answer names the chunks it used, and refuses before the model is called when the documents do not cover it. 53 of 53 eval questions.</span>
+      </a></li>
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/bounded-agent/">
+        <span class="ai-tag">03 · Agent</span>
+        <strong>Bounded agent</strong>
+        <span>LangGraph behind an MCP tool server. One action, one repository, one issue per approval. Eight injection attacks, all refused.</span>
+      </a></li>
+    </ul>
+    <p class="ai-more reveal"><a class="btn btn-primary" href="https://ghon4.github.io/ai-projects/">See the AI work <span aria-hidden="true">→</span></a><span class="ai-note">Three case studies, the demos, and the numbers behind them.</span></p>
+  </div>
+</section>
+
 <section id="experience" class="alt" aria-labelledby="exp-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">Experience</span><h2 id="exp-title">Where I have worked</h2></div>
@@ -371,7 +396,7 @@
 <footer class="site-footer">
   <div class="container footer-row">
     <p>© <span id="year">2026</span> Mohamed Ghoniem. All rights reserved.</p>
-    <p><a href="#top">Back to top ↑</a></p>
+    <p><a href="https://ghon4.github.io/ai-projects/">AI work</a> · <a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 <script src="assets/js/main.js?v=13" defer></script>
