@@ -25,7 +25,7 @@
 .cs-hero{padding:104px clamp(16px,4vw,48px) 8px;max-width:860px;margin:0 auto}
 .cs-body{padding:24px 0 88px}
 .cs-body .container{max-width:860px}
-.cs-body section{padding:0}
+.cs-body section.case-prose{padding:0}
 .cs-sec{margin-top:40px}
 .cs-sec:first-child{margin-top:0}
 .cs-sec > .case-h2{margin-bottom:16px}
@@ -50,8 +50,16 @@
 .draft pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;font-size:.82rem;margin:12px 0 0;color:var(--text)}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem;margin-top:16px}
 .meta-row a{color:var(--accent)}
-.cs-intro{border:1px solid var(--border);border-radius:18px;padding:22px 24px;background:var(--surface);display:flex;flex-direction:column;gap:14px}
+.cs-body .cs-intro{border:1px solid var(--border);border-radius:18px;padding:22px 24px;background:var(--surface);display:flex;flex-direction:column;gap:14px}
 .cs-intro .desc{margin:0;color:var(--muted)}
+.figure-phone figcaption{max-width:400px;margin:10px auto 0;text-align:center}
+@media (max-width:700px){
+.decision thead{display:none}
+.decision tbody,.decision tr,.decision td{display:block;width:auto}
+.decision tr{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+.decision td{border:0;padding:3px 0}
+.decision td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}
+}
 </style>
 </head>
 <body class="case-page">
@@ -120,10 +128,10 @@
         <table class="decision">
           <thead><tr><th>Model ready</th><th>Cloud switch</th><th>Path</th><th>What the screen says</th></tr></thead>
           <tbody>
-            <tr><td>Yes</td><td>Off</td><td>On-device</td><td>On this phone. The text never leaves it.</td></tr>
-            <tr><td>Yes</td><td>On</td><td>On-device</td><td>On this phone. The switch does not override a working phone.</td></tr>
-            <tr><td>No</td><td>On</td><td>Cloud fallback</td><td>The summary is sent to Google's Gemini API.</td></tr>
-            <tr><td>No</td><td>Off</td><td>Nothing runs</td><td>Not available on this device. Nothing is sent.</td></tr>
+            <tr><td data-label="Model ready">Yes</td><td data-label="Cloud switch">Off</td><td data-label="Path">On-device</td><td data-label="What the screen says">On this phone. The text never leaves it.</td></tr>
+            <tr><td data-label="Model ready">Yes</td><td data-label="Cloud switch">On</td><td data-label="Path">On-device</td><td data-label="What the screen says">On this phone. The switch does not override a working phone.</td></tr>
+            <tr><td data-label="Model ready">No</td><td data-label="Cloud switch">On</td><td data-label="Path">Cloud fallback</td><td data-label="What the screen says">The summary is sent to Google's Gemini API.</td></tr>
+            <tr><td data-label="Model ready">No</td><td data-label="Cloud switch">Off</td><td data-label="Path">Nothing runs</td><td data-label="What the screen says">Not available on this device. Nothing is sent.</td></tr>
           </tbody>
         </table>
         <h3>The path is chosen per run, not at startup</h3>
@@ -179,7 +187,7 @@
 
       <section class="case-prose cs-sec reveal">
         <h2 class="case-h2">Demo</h2>
-        <figure class="figure">
+        <figure class="figure figure-phone">
           <video controls playsinline width="720" height="1280" src="p1-cloud-take.mp4"></video>
           <figcaption>The cloud path on the emulator, one continuous take.</figcaption>
         </figure>
