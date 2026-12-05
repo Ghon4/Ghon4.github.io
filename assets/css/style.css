@@ -341,6 +341,11 @@ section{padding:72px 0}
 .ai-card span:last-child{color:var(--muted);font-size:14px;line-height:1.55}
 .ai-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 0}
 .ai-note{color:var(--muted);font-size:14px}
+.ai-live{margin:18px 0 0;padding:16px 18px;border-radius:var(--radius);background:var(--glass-strong);
+  border:1px solid var(--glass-edge);box-shadow:var(--clay);color:var(--muted);font-size:14px;line-height:1.6}
+.ai-live strong{color:var(--text);font-weight:600}
+.ai-live a{color:var(--accent);font-weight:600;text-decoration:none}
+.ai-live a:hover{text-decoration:underline}
 
 /* Footer */
 .site-footer{border-top:1px solid var(--glass-edge);padding:28px 0;color:var(--muted);font-size:14px;
