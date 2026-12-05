@@ -328,6 +328,20 @@ section{padding:72px 0}
 .contact-list small{display:block;color:var(--muted);font-size:13px}
 .contact-list span{overflow-wrap:anywhere}
 
+/* AI work block */
+.ai-grid{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+@media (min-width:900px){.ai-grid{grid-template-columns:repeat(3,1fr)}}
+.ai-card{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px;border-radius:var(--radius);
+  background:var(--glass-strong);border:1px solid var(--glass-edge);box-shadow:var(--clay);color:var(--text);text-decoration:none;
+  backdrop-filter:blur(var(--blur-sm));-webkit-backdrop-filter:blur(var(--blur-sm));
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.ai-card:hover{transform:translateY(-2px);box-shadow:var(--clay-hover);border-color:color-mix(in srgb,var(--accent) 40%,var(--glass-edge))}
+.ai-tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ai-card strong{font-family:var(--font-display);font-size:1.05rem;line-height:1.25}
+.ai-card span:last-child{color:var(--muted);font-size:14px;line-height:1.55}
+.ai-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 0}
+.ai-note{color:var(--muted);font-size:14px}
+
 /* Footer */
 .site-footer{border-top:1px solid var(--glass-edge);padding:28px 0;color:var(--muted);font-size:14px;
   background:var(--glass);backdrop-filter:blur(var(--blur-sm));-webkit-backdrop-filter:blur(var(--blur-sm))}
