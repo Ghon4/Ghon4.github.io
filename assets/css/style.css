@@ -220,6 +220,10 @@ section{padding:72px 0}
   backdrop-filter:blur(var(--blur-sm));-webkit-backdrop-filter:blur(var(--blur-sm));box-shadow:var(--clay)}
 .stat strong{display:block;font-family:var(--font-display);font-size:1.9rem;line-height:1.1;color:var(--accent)}
 .stat span{color:var(--muted);font-size:14px}
+/* Phones: the four numbers are already in the hero strip, so the About cards are not repeated */
+@media (max-width:899px){
+  .stats{display:none}
+}
 @media (min-width:900px){.about-grid{grid-template-columns:1.4fr 1fr;align-items:start}}
 
 /* Projects */
@@ -965,8 +969,8 @@ html.intro-exit .intro-inner{
   to{transform:scale(1.08) translateY(-48px);filter:blur(12px);opacity:0}
 }
 html.intro-done .site-intro{display:none}
-/* Phones: the name is wider than the screen at 16vw in Syne, so it clips on both edges */
-@media (max-width:899px){
+/* Phones and tablets: the name is wider than the screen at 16vw in Syne, so it clips below ~1324px */
+@media (max-width:1323px){
   .intro-name{font-size:clamp(2rem,11.2vw,9.5rem)}
 }
 @media (prefers-reduced-motion:reduce){
