@@ -95,6 +95,10 @@ ul{padding-left:1.2em;margin:0}
 .mobile-menu{display:none;border-top:1px solid var(--border);padding:8px 0 16px}
 .menu-open .mobile-menu{display:block}
 .mobile-menu a{display:block;padding:12px 4px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
+/* Phones: the open drawer spans the full screen instead of sitting inside the header container */
+@media (max-width:899px){
+  .menu-open .mobile-menu{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
 @media (min-width:900px){.nav-links-wrap{display:flex}.menu-toggle,.mobile-menu,.menu-open .mobile-menu{display:none}}
 
 /* Buttons — primary solid, secondary glass */
@@ -961,6 +965,10 @@ html.intro-exit .intro-inner{
   to{transform:scale(1.08) translateY(-48px);filter:blur(12px);opacity:0}
 }
 html.intro-done .site-intro{display:none}
+/* Phones: the name is wider than the screen at 16vw in Syne, so it clips on both edges */
+@media (max-width:899px){
+  .intro-name{font-size:clamp(2rem,11.2vw,9.5rem)}
+}
 @media (prefers-reduced-motion:reduce){
   .site-intro{display:none!important}
   html.intro-pending,html.intro-pending body{overflow:auto}
