@@ -58,7 +58,7 @@
       <a class="brand" href="#top" aria-label="Mohamed Ghoniem, back to top"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span></a>
       <div class="nav-links-wrap">
         <span class="nav-indicator" aria-hidden="true"></span>
-        <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="https://ghon4.github.io/ai-projects/">AI work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="https://ghon4.github.io/ai-projects/">AI work</a></li><li><a href="#contributions">Contributions</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
       </div>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
@@ -303,6 +303,39 @@
   </div>
 </section>
 
+<section id="contributions" aria-labelledby="contributions-title">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Contributions</span><h2 id="contributions-title">Where my fixes landed</h2>
+      <p>Four changes in other people's projects, each shown as it stands today.</p></div>
+    <ul class="ai-grid ai-grid-two reveal">
+      <li><a class="ai-card" href="https://github.com/livekit/client-sdk-flutter/pull/1338">
+        <span class="ai-tag">Merged · 7 Dec 2026</span>
+        <strong>Permission changes in a call now reach every participant</strong>
+        <span class="ai-desc">A participant whose permissions changed used to be the only one told about it, and the event fired even when nothing had changed; now everyone in the call gets the update, and permissions that stay the same stay quiet.</span>
+        <span class="ai-src">LiveKit Flutter SDK · PR #1338</span>
+      </a></li>
+      <li><a class="ai-card" href="https://github.com/leancodepl/marionette_mcp/pull/164">
+        <span class="ai-tag">Open · 7 Dec 2026</span>
+        <strong>The CLI exits quietly when the program reading its output hangs up</strong>
+        <span class="ai-desc">Marionette's command line tool died with an unhandled error whenever the program on the other end of its output pipe closed first; it now exits with the code git and grep use for that case, and a test spawns the CLI and closes the pipe to prove it.</span>
+        <span class="ai-src">LeanCode Marionette · PR #164</span>
+      </a></li>
+      <li><a class="ai-card" href="https://github.com/pydantic/pydantic-ai/pull/16471">
+        <span class="ai-tag">Closed by their bot · 7 Dec 2026</span>
+        <strong>A PDF sent to a Cloudflare chat model now raises instead of reaching the provider</strong>
+        <span class="ai-desc">The adapter checked the OpenAI document flag but not the Cloudflare one, so a PDF was mapped to a file part and sent to Workers AI. The fix raises before the request and adds the regression test; their triage bot then closed the pull request because the issue it fixes was not assigned to me.</span>
+        <span class="ai-src">pydantic-ai · PR #16471</span>
+      </a></li>
+      <li><a class="ai-card" href="https://github.com/DenisovAV/flutter_edge_ai/issues/882">
+        <span class="ai-tag">Proposal · 7 Dec 2026</span>
+        <strong>A generation that fails leaves the session refusing everything after it</strong>
+        <span class="ai-desc">A turn too long for the model's context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it starts as a design proposal on the issue with no code yet.</span>
+        <span class="ai-src">flutter_edge_ai · Issue #882</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
 <section id="experience" class="alt" aria-labelledby="exp-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">Experience</span><h2 id="exp-title">Where I have worked</h2></div>
@@ -403,4 +436,3 @@
 <script src="assets/js/main.js?v=13" defer></script>
 </body>
 </html>
-
