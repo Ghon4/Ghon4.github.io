@@ -306,13 +306,25 @@
 <section id="contributions" aria-labelledby="contributions-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">Contributions</span><h2 id="contributions-title">Where my fixes landed</h2>
-      <p>Three changes in other people's projects, each shown as it stands today.</p></div>
+      <p>Five changes in other people's projects, each shown as it stands today.</p></div>
     <ul class="ai-grid reveal">
       <li><a class="ai-card" href="https://github.com/livekit/client-sdk-flutter/pull/1338">
         <span class="ai-tag">Merged · 7 Dec 2026</span>
         <strong>Permission changes in a call now reach every participant</strong>
         <span class="ai-desc">A participant whose permissions changed used to be the only one told about it, and the event fired even when nothing had changed; now everyone in the call gets the update, and permissions that stay the same stay quiet.</span>
         <span class="ai-src">LiveKit Flutter SDK · PR #1338</span>
+      </a></li>
+      <li><a class="ai-card" href="https://github.com/pleiondev/flutter3d/pull/93">
+        <span class="ai-tag">Open · 8 Dec 2026</span>
+        <strong>A Windows build stops on a shader that is in the package</strong>
+        <span class="ai-desc">The shader map was keyed by the path the host reported, so on Windows every key carried backslashes while the manifest spells the same files with forward slashes, and the build failed naming a shader that was there; the key is now the manifest's spelling, whatever the host uses.</span>
+        <span class="ai-src">flutter3d · PR #93</span>
+      </a></li>
+      <li><a class="ai-card" href="https://github.com/pleiondev/flutter3d/pull/94">
+        <span class="ai-tag">Open · 8 Dec 2026</span>
+        <strong>pub.dev lists the package for the phones it already ran on</strong>
+        <span class="ai-desc">pointer_lock declared macOS alone in its pubspec, so pub.dev called every package that depends on it blocked on Android and iOS, where it has always answered that there is no pointer to capture; a Dart-only backend now declares both platforms without adding native code.</span>
+        <span class="ai-src">flutter3d · PR #94</span>
       </a></li>
       <li><a class="ai-card" href="https://github.com/leancodepl/marionette_mcp/pull/164">
         <span class="ai-tag">Open · 7 Dec 2026</span>
