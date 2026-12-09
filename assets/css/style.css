@@ -1,17 +1,21 @@
 /* Mohamed Ghoniem — portfolio. Plain CSS, mobile first. */
+/*
+  Palette: Skeleton Cream #fdfdfd ground, Deep Black #060606 type, Pine Green #016030 accent.
+  Cream is the primary look; the dark theme derives from the same three roles.
+*/
 :root{
-  --bg:#07130d; --bg-2:#0c1c14; --surface:#10241a; --surface-2:#152e21;
-  --border:#22442f; --text:#e7f5ec; --muted:#a3c2ae; --accent:#4ade80; --accent-2:#2dd4bf;
-  --accent-ink:#04140a; --chip:#183424; --glow:rgba(74,222,128,.14);
+  --bg:#fdfdfd; --bg-2:#f3f2ee; --surface:#f7f6f2; --surface-2:#eeede8;
+  --border:#e3e2dc; --text:#060606; --muted:#575757; --accent:#016030;
+  --accent-ink:#fdfdfd; --chip:#f1f0eb; --glow:rgba(6,6,6,.05);
   --radius:18px; --maxw:1120px;
   --font:"Manrope",ui-sans-serif,sans-serif;
   --font-display:"Syne",ui-sans-serif,sans-serif;
-  --glass:color-mix(in srgb,var(--surface) 48%,transparent);
-  --glass-strong:color-mix(in srgb,var(--surface) 68%,transparent);
-  --glass-edge:color-mix(in srgb,var(--text) 16%,transparent);
+  --glass:color-mix(in srgb,#060606 3%,transparent);
+  --glass-strong:color-mix(in srgb,#060606 5%,transparent);
+  --glass-edge:color-mix(in srgb,#060606 13%,transparent);
   --blur:18px; --blur-sm:12px;
-  --clay:0 12px 30px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
-  --clay-hover:0 20px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.1);
+  --clay:0 12px 30px rgba(6,6,6,.06), inset 0 1px 0 rgba(255,255,255,.9);
+  --clay-hover:0 20px 44px rgba(6,6,6,.11), inset 0 1px 0 rgba(255,255,255,1);
   --shadow:var(--clay);
   /* Unified hover language (Linear-style timing) */
   --ease:cubic-bezier(.22,1,.36,1);
@@ -19,19 +23,19 @@
   --dur:220ms;
   --dur-out:160ms;
   --lift:-4px;
-  color-scheme:dark;
-}
-:root[data-theme="light"]{
-  --bg:#eef6f0; --bg-2:#e3f0e7; --surface:#f7fcf8; --surface-2:#e8f4ec;
-  --border:#c5dbcce0; --text:#0f2418; --muted:#46604f; --accent:#15803d; --accent-2:#0f766e;
-  --accent-ink:#ffffff; --chip:#dceee3; --glow:rgba(21,128,61,.10);
-  --glass:color-mix(in srgb,#ffffff 58%,transparent);
-  --glass-strong:color-mix(in srgb,#ffffff 74%,transparent);
-  --glass-edge:color-mix(in srgb,var(--text) 12%,transparent);
-  --clay:0 12px 28px rgba(15,36,24,.10), inset 0 1px 0 rgba(255,255,255,.85);
-  --clay-hover:0 20px 40px rgba(15,36,24,.16), inset 0 1px 0 rgba(255,255,255,.95);
-  --shadow:var(--clay);
   color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#060606; --bg-2:#0c0c0c; --surface:#131313; --surface-2:#1a1a1a;
+  --border:#2b2b2b; --text:#fdfdfd; --muted:#a6a6a6; --accent:#3dbe80;
+  --accent-ink:#060606; --chip:#1c1c1c; --glow:rgba(253,253,253,.05);
+  --glass:color-mix(in srgb,#fdfdfd 4%,transparent);
+  --glass-strong:color-mix(in srgb,#fdfdfd 7%,transparent);
+  --glass-edge:color-mix(in srgb,#fdfdfd 15%,transparent);
+  --clay:0 12px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  --clay-hover:0 20px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);
+  --shadow:var(--clay);
+  color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}

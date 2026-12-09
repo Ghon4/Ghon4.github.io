@@ -30,10 +30,10 @@
     try { localStorage.setItem('theme', t); } catch (e) {}
     if (toggle) toggle.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'light' ? '#eef6f0' : '#07130d');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#fdfdfd' : '#060606');
   }
   if (toggle) {
-    setTheme(root.getAttribute('data-theme') || 'dark');
+    setTheme(root.getAttribute('data-theme') || 'light');
     toggle.addEventListener('click', function () {
       setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
     });
