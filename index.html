@@ -58,7 +58,7 @@
       <a class="brand" href="#top" aria-label="Mohamed Ghoniem, back to top"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span></a>
       <div class="nav-links-wrap">
         <span class="nav-indicator" aria-hidden="true"></span>
-        <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="https://ghon4.github.io/ai-projects/">AI work</a></li><li><a href="#contributions">Contributions</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#ai">AI work</a></li><li><a href="#projects">Projects</a></li><li><a href="#contributions">Contributions</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
       </div>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
@@ -71,7 +71,7 @@
         </button>
       </div>
     </nav>
-    <div class="mobile-menu" id="mobile-menu"><a href="#about">About</a><a href="#projects">Projects</a><a href="https://ghon4.github.io/ai-projects/">AI work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+    <div class="mobile-menu" id="mobile-menu"><a href="#about">About</a><a href="#ai">AI work</a><a href="#projects">Projects</a><a href="#contributions">Contributions</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
   </div>
 </header>
 
@@ -134,6 +134,37 @@
   </div>
 </section>
 
+
+<section id="ai" aria-labelledby="ai-title">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">AI work</span><h2 id="ai-title">Four AI systems, built end to end</h2>
+      <p>My own systems, not client work, and each one is built around a boundary: retrieval that answers only from its sources, an agent that stops until a person approves, a bot that books nothing on its own, a model that stays on the phone. Free-tier models, and an eval or an attack suite behind every one.</p></div>
+    <ul class="ai-grid reveal">
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">
+        <span class="ai-tag">01 · Retrieval</span>
+        <strong>Document chat</strong>
+        <span>FastAPI, pgvector and Gemini. Every answer names the chunks it used, and a question the documents do not cover is refused before the model is called. 53 of 53 eval questions, 4.1 s mean answer.</span>
+      </a></li>
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/bounded-agent/">
+        <span class="ai-tag">02 · Agent</span>
+        <strong>Bounded agent</strong>
+        <span>LangGraph behind an MCP tool server. One action, one repository, one issue per approval. Eight injection attacks, all refused.</span>
+      </a></li>
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/booking-operator/">
+        <span class="ai-tag">03 · Arabic</span>
+        <strong>Booking operator</strong>
+        <span>A Telegram bot for a small AC business that answers in Egyptian Arabic, offers two slots and books nothing until the owner taps approve. 35 tests, running live.</span>
+      </a></li>
+      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/on-device-summary/">
+        <span class="ai-tag">04 · On-device</span>
+        <strong>On-device summary</strong>
+        <span>Flutter and ML Kit GenAI, with a cloud fallback that stays off until you turn it on. 97 tests, 15.5 s to the card.</span>
+      </a></li>
+    </ul>
+    <p class="ai-live reveal"><strong>Two of them are live:</strong> the document chat at <a href="https://document-chat-rag-vnid.onrender.com">document-chat-rag-vnid.onrender.com</a>, a Docker image on Render's free tier with 295 chunks in Neon pgvector, and the booking bot at <a href="https://t.me/booking_operator_bot">t.me/booking_operator_bot</a>, which opens with its demo instructions and keeps nothing past seven days.</p>
+    <p class="ai-more reveal"><a class="btn btn-primary" href="https://ghon4.github.io/ai-projects/">See the AI work <span aria-hidden="true">→</span></a><span class="ai-note">Four case studies with the design, the numbers and the limits of each one.</span></p>
+  </div>
+</section>
 
 <section id="projects" aria-labelledby="projects-title">
   <div class="container">
@@ -277,31 +308,6 @@
   </div>
 </section>
 
-<section id="ai" aria-labelledby="ai-title">
-  <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">AI work</span><h2 id="ai-title">Three AI systems, built end to end</h2>
-      <p>Apart from the client apps: a summarizer that runs on the phone, a document service that answers only from its sources and cites them, and an agent that can create one GitHub issue and nothing else until a person approves. Free-tier models, and an eval or an attack suite behind each one.</p></div>
-    <ul class="ai-grid reveal">
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/on-device-summary/">
-        <span class="ai-tag">01 · On-device</span>
-        <strong>On-device summary</strong>
-        <span>Flutter and ML Kit GenAI, with a cloud fallback that stays off until you turn it on. 97 tests, 15.5 s to the card.</span>
-      </a></li>
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">
-        <span class="ai-tag">02 · Retrieval</span>
-        <strong>Document chat</strong>
-        <span>FastAPI, pgvector and Gemini. Every answer names the chunks it used, and refuses before the model is called when the documents do not cover it. 53 of 53 eval questions.</span>
-      </a></li>
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/bounded-agent/">
-        <span class="ai-tag">03 · Agent</span>
-        <strong>Bounded agent</strong>
-        <span>LangGraph behind an MCP tool server. One action, one repository, one issue per approval. Eight injection attacks, all refused.</span>
-      </a></li>
-    </ul>
-    <p class="ai-live reveal"><strong>Document chat is live:</strong> <a href="https://document-chat-rag-vnid.onrender.com">document-chat-rag-vnid.onrender.com</a>, a Docker image on Render's free tier with 295 chunks in Neon pgvector and embeddings via Gemini. Verified end to end, a grounded answer with its sources and a clean refusal when the documents do not cover the question.</p>
-    <p class="ai-more reveal"><a class="btn btn-primary" href="https://ghon4.github.io/ai-projects/">See the AI work <span aria-hidden="true">→</span></a><span class="ai-note">Three case studies, the demos, and the numbers behind them.</span></p>
-  </div>
-</section>
 
 <section id="contributions" aria-labelledby="contributions-title">
   <div class="container">
