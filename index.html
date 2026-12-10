@@ -33,6 +33,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement;r.classList.add('js');r.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';r.setAttribute('data-theme',t);}catch(e){}try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var skip=/(?:^|[?&])reveal=all(?:&|$)/.test(location.search);if(!rm&&!skip)r.classList.add('intro-pending');else r.classList.add('intro-done');}catch(e){r.classList.add('intro-done');}})();</script>
 <link rel="stylesheet" href="assets/css/style.css?v=16">
+<style>
+/* About: pixel portrait, responsive */
+.about-id{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.about-id img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--glass-edge);box-shadow:var(--clay)}
+.about-id-name{font-family:var(--font-display);font-size:1.06rem;line-height:1.25;margin:0}
+.about-id-role{color:var(--muted);font-size:13.5px;line-height:1.45;margin:5px 0 0}
+.about-id-link{display:inline-block;margin:7px 0 0;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+@media (min-width:900px){
+  .about-grid{grid-template-columns:200px minmax(0,1.5fr) minmax(0,1fr)}
+  .about-id{display:block;margin:0;align-self:start}
+  .about-id img{width:100%;height:auto;border-radius:var(--radius)}
+  .about-id-name{margin:14px 0 0;font-size:1rem}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohamed Ghoniem", "jobTitle": "Senior Software Engineer, Flutter and AI", "url": "https://ghon4.github.io/", "email": "mailto:mohamed.maher.ghoniem@gmail.com", "telephone": "+201159480900", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Menoufia University"}, "knowsLanguage": ["Arabic", "English"], "knowsAbout": ["Flutter", "Dart", "iOS", "Android", "BLoC", "Riverpod", "Clean Architecture", "CI/CD", "Mobile app development", "Python", "FastAPI", "pgvector", "Retrieval-augmented generation", "LLM evaluation", "LangGraph", "MCP tool servers", "Prompt-injection testing", "On-device inference", "Gemini API", "Arabic-first product work"], "sameAs": ["https://www.linkedin.com/in/mohamed-ghoniem/", "https://github.com/Ghon4"], "worksFor": {"@type": "Organization", "name": "Al Rajhi Takaful"}}</script>
 </head>
 <body>
@@ -123,6 +137,15 @@
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">About</span><h2 id="about-title">Production mobile, and AI systems that hold a boundary</h2></div>
     <div class="about-grid">
+      <div class="about-id reveal">
+        <img src="assets/img/avatar.webp" alt="Pixel portrait of Mohamed Ghoniem" width="400" height="400">
+        <div class="about-id-text">
+          <p class="about-id-name">Mohamed Ghoniem</p>
+          <p class="about-id-role">Senior Software Engineer<br>Flutter &amp; AI</p>
+          <a class="about-id-link" href="https://github.com/Ghon4" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
       <div class="about-text reveal"><p>Senior Software Engineer with 7+ years shipping 10+ production iOS and Android apps across fintech, insurance, sports and e-commerce, with 1.1M+ downloads and 20K+ ratings averaging 4.3+. Flutter and Dart are where most of that depth still is: clean architecture, BLoC, secure financial flows, CI/CD, and Arabic RTL delivery for the Gulf market.</p><p>The AI work is mine, built end to end outside client work: retrieval that answers only from its sources and refuses before the model is called, an agent whose every action is gated by code and a person's approval, a summariser that keeps the text on the phone, and an Arabic-first Telegram bot that books nothing until the business owner taps approve. Each one ships with the thing that scores it, an eval set, a test suite or a scripted attack suite, because a demo on its own proves nothing.</p></div>
       <ul class="stats" aria-label="Key numbers">
         <li class="stat reveal"><strong>7+</strong><span>years shipping production software</span></li>
