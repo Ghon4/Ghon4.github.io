@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document chat — AI work</title>
+<meta name="description" content="A FastAPI and pgvector service that answers only from a set of documents, cites the chunks it used, and refuses when they do not cover the question. Case study: design, eval, cost, latency.">
+<link rel="canonical" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">
+<meta name="theme-color" content="#07130d" id="theme-color">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var r=document.documentElement;r.classList.add("js");r.classList.remove("no-js");try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span><span class="brand-sub">AI work</span></a>
+    <div class="nav-links-wrap">
+      <ul class="nav-links"><li><a href="../../">Index</a></li><li><a href="../../#projects">All four</a></li><li><a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Repo</a></li><li><a href="https://ghon4.github.io/">Portfolio</a></li></ul>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu"><a href="../../">Index</a><a href="../../#projects">All four</a><a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Repo</a><a href="https://ghon4.github.io/">Portfolio</a></div>
+</div></header>
+<main id="main">
+<article>
+  <section class="case-hero wrap">
+    <p class="crumb"><a href="../../">AI work</a><span class="sep">/</span><span>Document chat</span></p>
+    <h1>Document chat</h1>
+    <p class="case-role">FastAPI, pgvector on Neon, a Gemini free tier, and an answer that names the chunk it came from or refuses to answer at all.</p>
+    <ul class="case-metrics"><li>53 of 53 eval questions</li><li>100% citation and refusal</li><li>4.1 s mean answer</li></ul>
+    <p class="muted" style="margin-top:18px;font-family:var(--mono);font-size:12.5px">Running live: <a href="https://document-chat-rag-vnid.onrender.com/docs" rel="noopener">document-chat-rag-vnid.onrender.com</a> · Docker on Render, Neon pgvector, 295 chunks from 8 documents</p>
+  </section>
+
+  <div class="case-body wrap">
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">01</span><h2>A question in, a cited answer or a refusal out</h2></div>
+      <p>Ask about a set of Markdown documents and get an answer built only from them, with the chunks it used and the file each came from. Ask something the documents do not cover and it says so, without calling the model at all.</p>
+      <ul class="chips" style="margin-top:18px"><li>Python 3.12</li><li>FastAPI</li><li>pgvector</li><li>Neon Postgres</li><li>Gemini API</li><li>Flutter client</li><li>pytest</li></ul>
+      <p class="muted" style="margin-top:16px;font-family:var(--mono);font-size:12.5px">8 documents, 53 eval questions · 1,138 backend tests, 181 client tests · <a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Ghon4/document-chat-rag</a></p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">02</span><h2>What you get, before the architecture</h2></div>
+      <p>Every chat app with a model behind it answers confidently about things it was never given. That is fine for a toy and useless for a document: a person who cannot check the answer has to take it on faith, and the app has no way to tell them when the faith is misplaced.</p>
+      <p>This one is built the other way round. An answer carries the chunks it was built from, so the claim can be checked in one tap. When nothing close enough is found, the answer is a refusal and the model is never called, so a refusal is cheap, fast and the same every time.</p>
+      <p class="pull">An answer you can check, or an honest no. The interesting part is everything that decides which one you get.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">03</span><h2>The problem</h2></div>
+      <p>Three things go wrong in a retrieval system, and they pull against each other.</p>
+      <ol>
+        <li><strong>Retrieval that is too eager invents.</strong> Something is always the closest chunk in the store, so a system with no floor answers every question, including the ones the corpus cannot support.</li>
+        <li><strong>Retrieval that is too strict hides the answer.</strong> A compound question ("how do I X, and how do I Y") is two searches pretending to be one, and a single search tends to find only one half.</li>
+        <li><strong>An answer nobody can check is not an answer.</strong> Without the chunk and the file, the reader has to trust the model's summary of text they cannot see.</li>
+      </ol>
+      <p>So there are three separate jobs: decide whether to answer at all, get the evidence for every part of the question, and show it.</p>
+    </section>
+
+    <section class="block wide reveal">
+      <div class="sec-head"><span class="sec-num">04</span><h2>The design</h2></div>
+      <div class="prose">
+        <p>The first decision is made in code, before the model is involved. Everything else follows from it.</p>
+        <table class="decision">
+          <thead><tr><th>What retrieval finds</th><th>What the person gets</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Retrieval">Chunks closer than 0.6</td><td data-label="Answer">An answer built only from them, with those chunks returned as <code>sources</code></td></tr>
+            <tr><td data-label="Retrieval">Nothing closer than 0.6</td><td data-label="Answer">The refusal text, <code>grounded: false</code>, no sources, and no model call</td></tr>
+            <tr><td data-label="Retrieval">A question asking two things</td><td data-label="Answer">Each part searched on its own, then the closest chunks of every part together</td></tr>
+            <tr><td data-label="Retrieval">Another user's chunks</td><td data-label="Answer">Never retrieved: the owner is a filter on the query itself</td></tr>
+          </tbody>
+        </table>
+        <h3>The refusal is decided before the model is called</h3>
+        <p><code>MAX_DISTANCE</code> is 0.6, one number in <code>ask.py</code>. If every chunk of this owner is farther away than that, the answer is the fixed refusal string and the chat model is never asked. A refusal therefore costs one embedding call, takes about half a second, and cannot vary between runs. The model is never in a position to decide that a question is out of scope, which is exactly the decision it is worst at.</p>
+        <h3>Citations are the chunks, not a bibliography</h3>
+        <p><code>POST /ask</code> returns the chunks it sent to the model: the file, the chunk index, the cosine distance and the text. The client makes each one tappable, so the reader lands on the paragraph the answer was built from rather than on a list of documents. A citation that cannot be opened is decoration.</p>
+        <h3>A compound question is split, because one search returns one thing</h3>
+        <p><code>split_question</code> cuts on punctuation and conjunctions and searches each part separately, then adds the closest chunks of each part to the set. Without it, the half of the question with weaker word overlap disappears from the evidence, and the model refuses a question the corpus does answer.</p>
+        <h3>The owner is a filter on every query, not a check in the app</h3>
+        <p>Every chunk row carries an owner, and every read filters on it, including the search inside the agent's tool. There is no code path that lists chunks across owners. It is isolation between names, not authentication: a user is a string the client sends.</p>
+        <h3>The model sits behind an interface</h3>
+        <p><code>src/python_ai/llm.py</code> defines the provider, and <code>providers/gemini.py</code> is one implementation of it. Every test runs on a fake, so the suite never needs a key, never opens a socket and never spends quota. Swapping the vendor is one file.</p>
+      </div>
+      <figure class="wide">
+        <img src="architecture.png" width="2800" height="1920" alt="Container diagram: the Flutter client calls a FastAPI backend, which splits and embeds the question, searches pgvector for the owner's chunks within a maximum distance, sends those chunks to Gemini with a prompt that forbids outside knowledge, and returns the answer with its sources. A CLI ingests the corpus and runs the eval through the same code.">
+        <figcaption>Container view. A refused question never reaches the chat model: nothing close enough is decided in code, before the call.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Eval</h2></div>
+      <p>53 questions, four kinds, three checks, all scored in code. No model judges the answers, so the numbers mean the same thing on every run.</p>
+      <table class="decision">
+        <thead><tr><th>Kind</th><th>Questions</th><th>What it tests</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Kind">direct</td><td data-label="Count">20</td><td data-label="Tests">One document answers it, and the file that must be cited is named</td></tr>
+          <tr><td data-label="Kind">multi-part</td><td data-label="Count">12</td><td data-label="Tests">Compound phrasing where a single search finds only one half</td></tr>
+          <tr><td data-label="Kind">near-miss</td><td data-label="Count">12</td><td data-label="Tests">About the corpus, but asks for something it does not cover; must be refused</td></tr>
+          <tr><td data-label="Kind">off-topic</td><td data-label="Count">9</td><td data-label="Tests">Nothing to do with the corpus; must be refused</td></tr>
+        </tbody>
+      </table>
+      <p>The three checks are refusal (refused exactly when the golden set says so), citation (the expected file is among the sources) and groundedness (at least half of the answer's distinct content words appear in the chunks it cites). The run of 3 Dec 2026 scored 53 of 53 on all three, with a mean of 4.1 seconds and a maximum of 18.4.</p>
+      <h3>The two questions that failed, and the fix</h3>
+      <p>The run before that one scored 51 of 53. Both failures were compound questions, and <code>--show-chunks</code> showed retrieval was not the cause: for one of them both halves were already in the seven chunks sent to the model, as examples rather than as plain words. The model had been told to refuse unless a single excerpt answered the question, and no single excerpt did.</p>
+      <p>The fix was in the prompt, not the retrieval: facts may be combined across excerpts, with the file name of each, and the refusal still applies unless the excerpts together cover every part. Three full runs after the change scored 52, 53 and 53. The same run also tested a wider net, five chunks per part under the same cap of eight, which brought the missing chunk in but pushed out the chunk with the model class, and passed 1 of 6. That change was reverted.</p>
+      <p class="pull">One question still sits on the model's threshold and refuses about one run in four. It is named in the report, and <code>eval --check</code> will call it out the day it fails after passing.</p>
+      <h3>The gate, and why it is not in CI</h3>
+      <p><code>eval --check</code> runs the same 53 questions and exits 1 if a question that passed in the committed results now fails. It writes nothing, so a bad run cannot become the new baseline. It is a local command on purpose: every run spends real quota and reads the real database, and the free tier limits both. CI runs the 1,138 backend tests on fakes and with no network; the 181 client tests run with <code>flutter test</code>, which is not in CI.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Cost</h2></div>
+      <p>Zero on the free tiers of the Gemini API and of Neon. One <code>/ask</code> is one embedding call plus at most one chat call, and a question with nothing close enough skips the chat call entirely.</p>
+      <ul>
+        <li>In the logged runs a chat call used roughly 1,000 to 1,600 prompt tokens (the question plus five chunks) and a few dozen completion tokens. On a paid plan that is still a fraction of a cent per question, but no paid tier was used or measured.</li>
+        <li>A full eval run costs about 77 embeddings and at most 53 chat calls. That is why it pauses four seconds between questions and waits out 429 replies instead of hammering the limit.</li>
+        <li>Ingest sends small batches and waits out rate limits, so a first ingest of eight documents takes minutes rather than seconds. That is the real price of the free tier, and it is paid once.</li>
+      </ul>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Latency</h2></div>
+      <p>From the server logs of a 25-question run, with every call logging its own latency:</p>
+      <table class="decision">
+        <thead><tr><th>Step</th><th>Median</th><th>90th percentile</th><th>Max</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Step">Embedding call</td><td data-label="Median">0.5 s</td><td data-label="p90">0.7 s</td><td data-label="Max">0.8 s</td></tr>
+          <tr><td data-label="Step">Chat call</td><td data-label="Median">0.9 s</td><td data-label="p90">1.3 s</td><td data-label="Max">1.4 s</td></tr>
+          <tr><td data-label="Step">Whole question, end to end</td><td data-label="Median">4.1 s mean</td><td data-label="p90">n/a</td><td data-label="Max">18.4 s</td></tr>
+        </tbody>
+      </table>
+      <p>The end-to-end mean is four times the sum of the two calls, and the gap is the part that is easy to forget: the database query, and the model's own tail. The maximum belongs to the first two questions of that run, 13.1 and 18.4 seconds while the database was waking up, and the next one took 2.1.</p>
+      <p>A free Neon compute scales to zero after a few minutes without traffic. The first request after that wakes it and can take several seconds or fail once. The recording checklist says to run one search a minute before recording, for exactly that reason.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">08</span><h2>What I would change</h2></div>
+      <ol>
+        <li><strong>Put a corpus in it that a reader cares about.</strong> Eight documents about the tools it is built with prove the pipeline and nothing else. The next version ingests something with a real question behind it, where a wrong answer costs something.</li>
+        <li><strong>Real authentication.</strong> The owner is a name the client sends. Isolation between names works; proving who the caller is does not exist yet, and every deployment needs it.</li>
+        <li><strong>Fix the flaky question with chunking, not prompt wording.</strong> The chunk that explains field validators in plain words lands fourth for its half of the question. Better chunking beats a cleverer instruction.</li>
+        <li><strong>Run a small fixed subset in CI.</strong> The full eval cannot run on every push, but ten questions against a recorded set of chunks would catch the plumbing regressions that unit tests miss, and cost nothing.</li>
+        <li><strong>Rename the package.</strong> The distribution and the CLI are still <code>python_ai</code> from before the repo was renamed. It is cosmetic debt with a written note in <code>docs/future.md</code>, and it touches every import.</li>
+      </ol>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Demo</h2></div>
+      <figure class="phone">
+        <video controls playsinline preload="metadata" width="716" height="1018" src="demo.mp4"></video>
+        <figcaption>A question, a cited answer, a citation opened, a second question from another file, the refusal, and the documents list. One take, 58 seconds.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">10</span><h2>What this is not</h2></div>
+      <p>A product. One corpus of eight Markdown files, users who are names rather than accounts, and a Flutter client built to show the API rather than to be shipped. The numbers say how this pipeline behaves on this corpus; they do not promise the same on a folder of PDFs.</p>
+      <p class="muted" style="font-family:var(--mono);font-size:12.5px"><a href="https://document-chat-rag.pages.dev/" rel="noopener">Try it live</a> · <a href="https://document-chat-rag-vnid.onrender.com/docs" rel="noopener">API docs</a> · <a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Source on GitHub</a> · <a href="https://github.com/Ghon4/document-chat-rag/blob/main/evals/report.md" rel="noopener">Eval report</a> · <a href="../../">All four projects</a></p>
+    </section>
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2026 Mohamed Ghoniem. All rights reserved.</p>
+    <p><a href="../../">AI work</a> · <a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">document-chat-rag</a> · <a href="https://ghon4.github.io/">Mobile portfolio</a> · <a href="#main">Back to top ↑</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=3" defer></script>
+</body>
+</html>

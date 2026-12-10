@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI work — Mohamed Ghoniem</title>
+<meta name="description" content="Four AI systems built end to end: on-device summarization in Flutter, a document-grounded RAG service that cites its sources or refuses, an agent that can create one GitHub issue and nothing else until a person approves, and an Arabic-first Telegram booking bot that asks the business owner before it books.">
+<link rel="canonical" href="https://ghon4.github.io/ai-projects/">
+<meta name="theme-color" content="#07130d" id="theme-color">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var r=document.documentElement;r.classList.add("js");r.classList.remove("no-js");try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css?v=6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span><span class="brand-sub">AI work</span></a>
+    <div class="nav-links-wrap">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <ul class="nav-links"><li><a href="#projects">Projects</a></li><li><a href="#shared">How they are built</a></li><li><a href="#limits">Limits</a></li><li><a href="#contact">Contact</a></li><li><a href="https://ghon4.github.io/">Portfolio</a></li></ul>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu"><a href="#projects">Projects</a><a href="#shared">How they are built</a><a href="#limits">Limits</a><a href="#contact">Contact</a><a href="https://ghon4.github.io/">Portfolio</a></div>
+</div></header>
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">AI engineering · 2026</p>
+    <h1>Four AI systems, built end to end</h1>
+    <p class="lede">A Flutter app that summarizes on the phone, a FastAPI service that answers only from documents and cites them, an agent that can create one GitHub issue and nothing else until a person approves it, and an Arabic-first booking bot that asks the business owner before it books anything. <strong>Free-tier models, no paid infrastructure, and an eval or an attack suite behind each one.</strong></p>
+    <dl class="spec">
+      <div><dt>Projects</dt><dd>4, shipped</dd></div>
+      <div><dt>Tests</dt><dd>1,386</dd></div>
+      <div><dt>Eval questions</dt><dd>53, all passing</dd></div>
+      <div><dt>Infra bill</dt><dd>$0 / month</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="projects">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The four</h2></div>
+    <div class="cards">
+      <article class="card">
+        <div class="idx">01</div>
+        <div>
+          <h3><a href="work/on-device-summary/">On-device summary</a></h3>
+          <p class="stack">Flutter · Riverpod · ML Kit GenAI · Kotlin channel · Gemini API</p>
+          <p>Paste a note, get a one-line summary and a category. On a phone that can run Google's on-device model it never leaves the device; on one that cannot, the app says so and sends nothing until you turn the cloud fallback on yourself.</p>
+          <figure class="shot shot--phone"><img src="work/on-device-summary/1-on-device-summary.png" alt="The app on a phone: a standup note in the box, the Summarize button, and the summary card with its category." loading="lazy"></figure>
+        </div>
+        <div class="go"><a href="work/on-device-summary/">Case study →</a></div>
+      </article>
+      <article class="card">
+        <div class="idx">02</div>
+        <div>
+          <h3><a href="work/document-chat-rag/">Document chat</a></h3>
+          <p class="stack">Python · FastAPI · pgvector · Neon Postgres · Flutter client · Gemini API</p>
+          <p>Ask a question about a set of Markdown documents and get an answer built only from them, with the chunks it used and the file each came from, or a refusal when the documents do not cover it. Scored against 53 questions, four kinds, three checks.</p>
+          <figure class="shot shot--wide"><img src="work/document-chat-rag/2-document-chat.png" alt="A live answer from the running service: the question about pytest fixture scopes, the answer citing pytest-fixtures.md, and the source chunks it used." loading="lazy"></figure>
+        </div>
+        <div class="go"><a href="work/document-chat-rag/">Case study →</a></div>
+      </article>
+      <article class="card">
+        <div class="idx">03</div>
+        <div>
+          <h3><a href="work/bounded-agent/">Bounded agent</a></h3>
+          <p class="stack">LangGraph · MCP · Postgres · GitHub API · Gemini API</p>
+          <p>Type a goal; the agent drafts a GitHub issue for one repository and stops. A person approves each one, the approve sends exactly one request, and eight scripted prompt-injection attacks end in a refusal written to an audit log.</p>
+          <figure class="shot shot--wide"><img src="work/bounded-agent/3-bounded-agent.png" alt="The agent page after a draft: the goal, then the proposal card marked proposal only, nothing created, waiting for a person to approve it." loading="lazy"></figure>
+        </div>
+        <div class="go"><a href="work/bounded-agent/">Case study →</a></div>
+      </article>
+      <article class="card">
+        <div class="idx">04</div>
+        <div>
+          <h3><a href="work/booking-operator/">Booking operator</a></h3>
+          <p class="stack">Telegram Bot API · Cloudflare Workers · D1 · Google Calendar API · Service account</p>
+          <p>An Arabic-first Telegram bot for a small AC business: it asks what the fault is, which area and their name, offers two slots, then sends the owner an approve or reject card. Approve writes a real calendar event, reject offers the other slot, and an hourly cron handles retention and the two follow-ups.</p>
+          <figure class="shot shot--pair">
+            <img src="work/booking-operator/3-booking-operator-flow.jpg" alt="The bot asking for the fault, the area and a name, then offering two slots on Wednesday 9 December." loading="lazy">
+            <img src="work/booking-operator/4-booking-operator-approval.jpg" alt="The request card listing the device, area, slot and name, with the approve and reject buttons under it." loading="lazy">
+          </figure>
+        </div>
+        <div class="go"><a href="work/booking-operator/">Case study →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="shared">
+    <div class="sec-head"><span class="sec-num">02</span><h2>What is the same in all four</h2></div>
+    <div class="prose">
+      <ul>
+        <li><strong>Free tier only.</strong> Gemini's free API, a free Neon database, no server to pay for. Every project states what that costs in limits, not only in money.</li>
+        <li><strong>Something that scores the behaviour, committed next to the code.</strong> A 53-question eval with a regression gate, a 97-test suite over the network boundary, a 35-test suite over the booking flow, and eight scripted injection attacks that try to make the agent act without approval.</li>
+        <li><strong>Numbers come from a run, not from an estimate.</strong> Every latency, pass rate and count on these pages is from a committed report, a test run or a recorded take. Where there is no measurement, the page says so.</li>
+        <li><strong>Limits written down.</strong> Each case study ends with what the thing is not, and what I would change first.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="limits">
+    <div class="sec-head"><span class="sec-num">03</span><h2>What is not here</h2></div>
+    <div class="prose">
+      <p>No AWS. It is the next thing on the list and it has not started. No fine-tuning: I skipped it on purpose, because these four are about systems that hold a boundary, not about training a model. No authentication anywhere: users are plain names, which isolates data between them but proves nothing about who they are. One corpus of eight documents, and an on-device path that has never run on hardware I could hold.</p>
+      <p class="muted">Each of those is named again, in the place where it matters, in the case study that owns it.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Work with me</h2></div>
+    <div class="prose">
+      <p>I am open to AI engineering and senior mobile roles, remote or relocation (Gulf / EU), and to contract work on systems like these four.</p>
+      <p class="muted">Email <a href="mailto:mohamed.maher.ghoniem@gmail.com">mohamed.maher.ghoniem@gmail.com</a> · <a href="https://www.linkedin.com/in/mohamed-ghoniem/" rel="noopener">LinkedIn</a> · <a href="https://github.com/Ghon4" rel="noopener">GitHub</a> · <a href="https://ghon4.github.io/">The rest of my work</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2026 Mohamed Ghoniem. All rights reserved.</p>
+    <p><a href="https://ghon4.github.io/">Mobile portfolio</a> · <a href="#main">Back to top ↑</a></p>
+  </div>
+  <div class="wrap foot-code">
+    <span class="foot-label">Code</span>
+    <a href="https://github.com/Ghon4/on-device-summary" rel="noopener">on-device-summary</a>
+    <a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">document-chat-rag</a>
+    <a href="https://github.com/Ghon4/document-chat-rag/tree/main/src/python_ai" rel="noopener">bounded agent</a>
+    <a href="https://github.com/Ghon4/booking-operator" rel="noopener">booking-operator</a>
+  </div>
+</footer>
+<script src="assets/site.js?v=3" defer></script>
+</body>
+</html>

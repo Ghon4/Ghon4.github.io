@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking operator — AI work</title>
+<meta name="description" content="An Arabic-first Telegram bot for a small AC maintenance business: it takes the lead, offers two slots, and books nothing until the owner taps approve. Case study: the approval card, the calendar write, the cron and the 35 tests.">
+<link rel="canonical" href="https://ghon4.github.io/ai-projects/work/booking-operator/">
+<meta name="theme-color" content="#07130d" id="theme-color">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var r=document.documentElement;r.classList.add("js");r.classList.remove("no-js");try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span><span class="brand-sub">AI work</span></a>
+    <div class="nav-links-wrap">
+      <ul class="nav-links"><li><a href="../../">Index</a></li><li><a href="../../#projects">All four</a></li><li><a href="https://github.com/Ghon4/booking-operator" rel="noopener">Repo</a></li><li><a href="https://ghon4.github.io/">Portfolio</a></li></ul>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu"><a href="../../">Index</a><a href="../../#projects">All four</a><a href="https://github.com/Ghon4/booking-operator" rel="noopener">Repo</a><a href="https://ghon4.github.io/">Portfolio</a></div>
+</div></header>
+<main id="main">
+<article>
+  <section class="case-hero wrap">
+    <p class="crumb"><a href="../../">AI work</a><span class="sep">/</span><span>Booking operator</span></p>
+    <h1>Booking operator</h1>
+    <p class="case-role">An Arabic-first Telegram bot for a small AC maintenance business: it takes the lead, offers two slots, and books nothing until the owner taps approve.</p>
+    <ul class="case-metrics"><li>35 tests, all green</li><li>1 approval before a booking exists</li><li>7-day retention on a public demo</li></ul>
+  </section>
+
+  <div class="case-body wrap">
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">01</span><h2>A lead in, an approval out</h2></div>
+      <p>A customer sends <code>/start</code>. The bot answers in one line that this is a demo, asks them to use fictional details, and says appointments go to a demo calendar. Then it asks what the problem is, which area they are in, and their name, with a skip button for the name. It offers two slots, tomorrow at 11:00 and tomorrow at 16:00, Cairo time. Picking one saves the request as pending and tells them the technician will call to confirm.</p>
+      <p>The owner gets a card in Telegram with the answers and two buttons. Approve writes the appointment into a calendar and edits the card in place with the outcome. Reject tells the customer the slot is gone and offers the other one as a button. Nothing is confirmed to the customer until the owner taps.</p>
+      <ul class="chips" style="margin-top:18px"><li>Telegram Bot API</li><li>Cloudflare Workers</li><li>D1</li><li>Google Calendar API</li><li>Service account</li><li>node --test</li></ul>
+      <p class="muted" style="margin-top:16px;font-family:var(--mono);font-size:12.5px">Try it: <a href="https://t.me/booking_operator_bot" rel="noopener">t.me/booking_operator_bot</a> · Source: <a href="https://github.com/Ghon4/booking-operator" rel="noopener">Ghon4/booking-operator</a></p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">02</span><h2>What you get, before the architecture</h2></div>
+      <p>A small business owner does not need another dashboard. He needs the messages he already reads to carry the decision. So the bot does the asking, the customer answers in the app they already have, and the one moment that matters lands in Telegram as two buttons: this booking happens, or it does not.</p>
+      <p>The person who owns the calendar stays the person who decides what goes in it. The bot never books on its own, and it says so to the customer in its first line.</p>
+      <p class="pull">The customer never sees a confirmed slot that a person did not confirm.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">03</span><h2>The problem</h2></div>
+      <p>Three things go wrong when a bot books for a business, and none of them is a model bug.</p>
+      <ol>
+        <li><strong>A booking the owner never agreed to.</strong> The customer is told a time, nobody turns up, and the business carries it. The fix is not a better confirmation message, it is that no booking exists until a person approves one.</li>
+        <li><strong>A rejection with no way forward.</strong> "Sorry, that slot is gone" ends the conversation and loses the lead. A rejection has to carry the alternative with it.</li>
+        <li><strong>A public demo that keeps strangers' details.</strong> Anyone can message a public bot, so whatever it stores has to expire on its own.</li>
+      </ol>
+      <p>There is a fourth one that is specific to Arabic. A bot that answers in formal Arabic to an Egyptian customer reads like a form. This one answers in Egyptian Arabic because that is what the customer typed.</p>
+    </section>
+
+    <section class="block wide reveal">
+      <div class="sec-head"><span class="sec-num">04</span><h2>The design</h2></div>
+      <p>Every decision belongs to one party.</p>
+      <ul>
+        <li><strong>Which slots are offered:</strong> code, from a fixed policy, two times tomorrow.</li>
+        <li><strong>The words the customer reads:</strong> the bot, in Egyptian Arabic.</li>
+        <li><strong>Whether the booking exists:</strong> the owner, one tap, every time.</li>
+        <li><strong>What lands in the calendar:</strong> code, one event in one calendar, written after that tap.</li>
+      </ul>
+      <h3>The owner card cannot be answered by anyone else</h3>
+      <p>A lead's chat id is guessable, so the callback checks the sender against <code>OWNER_CHAT_ID</code>, not just the button data. A request that has been decided cannot be decided twice: approving edits the same message in place, so the second tap has nothing to press.</p>
+      <h3>The calendar write is one way and narrow</h3>
+      <p>Approving signs a JWT with the service account key, trades it for a token, and posts one event to one calendar, <em>Booking Operator</em>. The service account is shared that one calendar and nothing else in the Google account. The event carries the name, the area, the problem and the lead id, and its id is stored on the lead. Nothing is read back: the bot does not check whether a slot is already taken, which is written down as a limit rather than hidden.</p>
+      <h3>A failed calendar call does not lose the lead</h3>
+      <p>The lead is still approved, the card says the calendar did not take it, and the customer is still told the slot is theirs. A booking that exists only in Telegram is visible to the owner as a card that says so, which is better than a request that disappears.</p>
+      <h3>The name is never invented</h3>
+      <p>If the customer types a name, that is the name the owner sees. If they skip, the booking still goes through and the card leaves the name out, with the Telegram profile name kept as a fallback and the row recording which one it was, so a profile name is never presented as one the customer typed.</p>
+      <h3>The conversation survives a deploy</h3>
+      <p>State lives in D1, not in the Worker, so a restart mid conversation does not lose the lead.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Retention, follow-ups and caps</h2></div>
+      <p>An hourly cron does two jobs. It deletes everything older than seven days from all three tables, so a public demo does not keep a stranger's details. Then it runs the follow-ups, which are off unless <code>FOLLOWUPS</code> is on: the owner is nudged once when a request sits four hours unanswered, inside the same daily cap as new leads, and the customer gets one reminder three hours before a confirmed slot. <code>POST /followups</code> with the same secret header runs exactly what the cron runs, so a follow-up can be triggered and checked without waiting for the top of the hour.</p>
+      <p>The caps are what keep a public bot from becoming spam in his phone: the owner hears about a new request at most once per customer chat while that request is waiting, and at most five new leads a day. Past either limit the lead is still answered and still saved, and no message goes to the owner. Approving or rejecting frees that chat, so a customer he has already decided on reaches him again on their next booking.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Tests</h2></div>
+      <p>35 tests, <code>node --test</code>, no network. Telegram: <code>/start</code>, the demo notice, the four answers, a typed name and a skipped one, the owner card, approve and reject, the alternative slot after a reject, a tap from the wrong chat, a lead decided once, the two follow-ups and their cap, slot choice recorded, a repeated update, a non-text message, slot computation, the secret check, the owner notice caps, an approval freeing the chat for that customer's next request, retention cleanup, health, the calendar event on approve, the calendar failure path, and the service account JSON signing a real JWT. WhatsApp: the handshake, a wrong verify token, a bad signature, unsigned traffic refused when no secret is set, stored once, a repeated message not stored twice, and a deploy without D1.</p>
+      <p class="muted">The run, as <code>npm test</code> prints it: <code>1..35</code>, tests 35, pass 35, fail 0.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">07</span><h2>The evidence, and the gap</h2></div>
+      <p>Four things are shown in the repo: the bot asking and offering the slots, the owner card with approve and reject on it, a rejected card with the other slot offered and the rebooked request confirmed, and the calendar write read back from the Calendar API. The last one is the API answering a read, not a description of what should be there: the customer picked 11:00, and 11:00 Cairo is what the calendar holds, with the event id stored on the lead.</p>
+      <figure class="phone"><img src="demo.png" width="390" height="834" alt="The bot asking for the problem, the area and the name, offering two slots, and the owner card with the typed name."></figure>
+      <p>The gap: there is no screenshot of that event inside Google Calendar yet. The read-back above is what the API returned when asked. Until the event is seen in the Calendar app on a phone, this page says the API holds it, not that a person saw it.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Cost</h2></div>
+      <p>Free tiers throughout: the Workers free plan, the D1 free plan, Telegram's bot API, and one Google Calendar on a service account. Nothing runs on a schedule except the hourly cron, which is one invocation an hour and does nothing when there is nothing to do. No prices, no payments, no spend.</p>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">09</span><h2>What I would change</h2></div>
+      <ul>
+        <li><strong>Read the calendar before offering a slot.</strong> Right now the two slots come from a fixed policy, so the bot can offer a time that is already taken. The honest fix is a free/busy check on that one calendar before the buttons are drawn.</li>
+        <li><strong>Finish the WhatsApp side or delete it.</strong> The second Worker answers Meta's verification handshake and stores nothing until a Meta app exists, and a half-built second channel in the repo is worse than no second channel.</li>
+        <li><strong>Show the event inside the calendar.</strong> One screenshot from the phone closes the last evidence gap on this page.</li>
+        <li><strong>A daily summary to the owner.</strong> Five cards a day is fine; a single morning line with what is still pending would be better on a busy day.</li>
+      </ul>
+    </section>
+
+    <section class="block reveal">
+      <div class="sec-head"><span class="sec-num">10</span><h2>What this is not</h2></div>
+      <p>Not a scheduler. It does not read the calendar, does not know what is free, and does not move or cancel anything. Not a payments system: no prices, no deposits, no invoices. Not a general chatbot: it asks four questions and stops. It is the smallest complete version of the thing a small business needs, a lead that reaches a person with a decision attached, and a calendar that only changes when he says so.</p>
+      <p class="muted">The limits, in the repo: <a href="https://github.com/Ghon4/booking-operator#limits-on-purpose" rel="noopener">Limits on purpose</a> · <a href="https://github.com/Ghon4/booking-operator" rel="noopener">The source</a> · <a href="../../#projects">All four projects</a></p>
+    </section>
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2026 Mohamed Ghoniem. All rights reserved.</p>
+    <p><a href="../../">AI work</a> · <a href="https://github.com/Ghon4/booking-operator" rel="noopener">booking-operator</a> · <a href="https://ghon4.github.io/">Mobile portfolio</a> · <a href="#main">Back to top ↑</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=3" defer></script>
+</body>
+</html>
