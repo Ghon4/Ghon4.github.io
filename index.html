@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement;r.classList.add('js');r.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(!t)t='dark';r.setAttribute('data-theme',t);}catch(e){}try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var skip=/(?:^|[?&])reveal=all(?:&|$)/.test(location.search);if(!rm&&!skip)r.classList.add('intro-pending');else r.classList.add('intro-done');}catch(e){r.classList.add('intro-done');}})();</script>
-<link rel="stylesheet" href="assets/css/style.css?v=17">
+<link rel="stylesheet" href="assets/css/style.css?v=18">
 <style>
 /* About: pixel portrait, responsive */
 .about-id{display:flex;align-items:center;gap:16px;margin:0 0 22px}
@@ -161,30 +161,50 @@
 <section id="ai" aria-labelledby="ai-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">AI work</span><h2 id="ai-title">Four AI systems, built end to end</h2>
-      <p>My own systems, not client work, and each one is built around a boundary: retrieval that answers only from its sources, an agent that stops until a person approves, a bot that books nothing on its own, a model that stays on the phone. Free-tier models, and an eval or an attack suite behind every one.</p></div>
-    <ul class="ai-grid reveal">
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">
-        <span class="ai-tag">01 · Retrieval</span>
-        <strong>Document chat</strong>
-        <span>FastAPI, pgvector and Gemini. Every answer names the chunks it used, and a question the documents do not cover is refused before the model is called. 53 of 53 eval questions, 4.1 s mean answer.</span>
-      </a></li>
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/bounded-agent/">
-        <span class="ai-tag">02 · Agent</span>
-        <strong>Bounded agent</strong>
-        <span>LangGraph behind an MCP tool server. One action, one repository, one issue per approval. Eight injection attacks, all refused.</span>
-      </a></li>
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/booking-operator/">
-        <span class="ai-tag">03 · Arabic</span>
-        <strong>Booking operator</strong>
-        <span>A Telegram bot for a small AC business that answers in Egyptian Arabic, offers two slots and books nothing until the owner taps approve. 35 tests, running live.</span>
-      </a></li>
-      <li><a class="ai-card" href="https://ghon4.github.io/ai-projects/work/on-device-summary/">
-        <span class="ai-tag">04 · On-device</span>
-        <strong>On-device summary</strong>
-        <span>Flutter and ML Kit GenAI, with a cloud fallback that stays off until you turn it on. 97 tests, 15.5 s to the card.</span>
-      </a></li>
-    </ul>
-    <p class="ai-live reveal"><strong>Two of them are live:</strong> the document chat at <a href="https://document-chat-rag-vnid.onrender.com">document-chat-rag-vnid.onrender.com</a>, a Docker image on Render's free tier with 295 chunks in Neon pgvector, and the booking bot at <a href="https://t.me/booking_operator_bot">t.me/booking_operator_bot</a>, which opens with its demo instructions and keeps nothing past seven days.</p>
+      <p>Four systems I built end to end, each around a boundary: retrieval that answers only from its sources, an agent that stops until a person approves, a bot that books nothing on its own, a model that stays on the phone.</p></div>
+    <ol class="contrib-list ai-list reveal">
+      <li class="contrib-item">
+        <div class="contrib-row ai-row">
+          <span class="contrib-status ai-chip">01 · Retrieval</span>
+          <span class="contrib-main">
+            <a class="contrib-title ai-stretch" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">Document chat</a>
+            <span class="contrib-desc">Refuses any question the documents do not cover, before the model is called.</span>
+          </span>
+          <span class="contrib-meta"><span class="ai-stat">53/53 evals</span><span class="ai-links"><a class="ai-live-link" href="https://document-chat-rag-vnid.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><span class="ai-go">Case study &rarr;</span></span></span>
+        </div>
+      </li>
+      <li class="contrib-item">
+        <div class="contrib-row ai-row">
+          <span class="contrib-status ai-chip">02 · Agent</span>
+          <span class="contrib-main">
+            <a class="contrib-title ai-stretch" href="https://ghon4.github.io/ai-projects/work/bounded-agent/">Bounded agent</a>
+            <span class="contrib-desc">One action, one repository, one issue, and nothing moves without approval.</span>
+          </span>
+          <span class="contrib-meta"><span class="ai-stat">8 attacks refused</span><span class="ai-links"><span class="ai-go">Case study &rarr;</span></span></span>
+        </div>
+      </li>
+      <li class="contrib-item">
+        <div class="contrib-row ai-row">
+          <span class="contrib-status ai-chip">03 · Arabic</span>
+          <span class="contrib-main">
+            <a class="contrib-title ai-stretch" href="https://ghon4.github.io/ai-projects/work/booking-operator/">Booking operator</a>
+            <span class="contrib-desc">Books nothing until the owner taps approve, and answers in Egyptian Arabic.</span>
+          </span>
+          <span class="contrib-meta"><span class="ai-stat">35 tests, live</span><span class="ai-links"><a class="ai-live-link" href="https://t.me/booking_operator_bot" target="_blank" rel="noopener">Live bot ↗</a><span class="ai-go">Case study &rarr;</span></span></span>
+        </div>
+      </li>
+      <li class="contrib-item">
+        <div class="contrib-row ai-row">
+          <span class="contrib-status ai-chip">04 · On-device</span>
+          <span class="contrib-main">
+            <a class="contrib-title ai-stretch" href="https://ghon4.github.io/ai-projects/work/on-device-summary/">On-device summary</a>
+            <span class="contrib-desc">Summaries stay on the phone; the cloud fallback is off until you turn it on.</span>
+          </span>
+          <span class="contrib-meta"><span class="ai-stat">97 tests</span><span class="ai-links"><span class="ai-go">Case study &rarr;</span></span></span>
+        </div>
+      </li>
+    </ol>
+    
     <p class="ai-more reveal"><a class="btn btn-primary" href="https://ghon4.github.io/ai-projects/">See the AI work <span aria-hidden="true">→</span></a><span class="ai-note">Four case studies with the design, the numbers and the limits of each one.</span></p>
   </div>
 </section>
