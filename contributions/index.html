@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributions — Mohamed Ghoniem</title>
+<meta name="description" content="Fixes Mohamed Ghoniem sent upstream to other people's projects: a merged permission-event fix in the LiveKit Flutter SDK, an open Windows shader-path fix in flutter3d, a closed-pipe exit in LeanCode's Marionette CLI, and a dropped lock entry in Very Good CLI, a tools argument fix in simonw/llm, and a design proposal for flutter_edge_ai. Grouped by project, newest first, each with its status today.">
+<meta name="author" content="Mohamed Ghoniem">
+<link rel="canonical" href="https://ghon4.github.io/contributions/">
+<meta name="theme-color" content="#07130d" id="theme-color">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohamed Ghoniem">
+<meta property="og:title" content="Contributions — Mohamed Ghoniem">
+<meta property="og:description" content="Six changes in other people's projects: one merged in the LiveKit Flutter SDK, five open upstream. Each row links to the pull request or issue.">
+<meta property="og:url" content="https://ghon4.github.io/contributions/">
+<meta property="og:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 1 merged, 5 open, 6 projects.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contributions — Mohamed Ghoniem">
+<meta name="twitter:description" content="Six changes in other people's projects: one merged in the LiveKit Flutter SDK, five open upstream. Each row links to the pull request or issue.">
+<meta name="twitter:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
+<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 1 merged, 5 open, 6 projects.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var r=document.documentElement;r.classList.add('js');r.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(!t)t='dark';r.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=17">
+</head>
+<body class="case-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../" aria-label="Mohamed Ghoniem, back to home"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span></a>
+      <div class="nav-links-wrap"><ul class="nav-links"><li><a href="../#projects">Projects</a></li><li><a href="../#ai">AI work</a></li><li><a href="../#contributions">Contributions</a></li><li><a href="../#contact">Contact</a></li></ul></div>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu"><a href="../#projects">Projects</a><a href="../#ai">AI work</a><a href="../#contributions">Contributions</a><a href="../#contact">Contact</a></div>
+  </div>
+</header>
+<main id="main">
+  <section class="contrib-hero">
+    <p class="case-crumb"><a href="../">Home</a><span aria-hidden="true"> / </span><span>Contributions</span></p>
+    <span class="eyebrow">Contributions</span>
+    <h1 class="contrib-h1">Where my fixes landed</h1>
+    <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
+    <ul class="contrib-stats">
+      <li><strong>1</strong><span>merged</span></li>
+      <li><strong>5</strong><span>open upstream</span></li>
+      <li><strong>6</strong><span>projects</span></li>
+    </ul>
+  </section>
+  <div class="container contrib-body">
+
+      <section class="contrib-group reveal" aria-labelledby="c-very-good-cli">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">01</span>
+          <h2 class="contrib-project" id="c-very-good-cli"><a href="https://github.com/VeryGoodOpenSource/very_good_cli" target="_blank" rel="noopener">Very Good CLI</a></h2>
+          <span class="contrib-repo">github.com/VeryGoodOpenSource/very_good_cli</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/VeryGoodOpenSource/very_good_cli/pull/1858" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">An unreadable lock entry is dropped and the licence check runs on less</span>
+              <span class="contrib-desc">Every lock entry was parsed inside a bare catch, so an entry with a missing or unexpected field was thrown away and the packages check licenses command ran on fewer dependencies than the file declares, without saying so; each field is now checked, and a bad entry stops the command with an error that names it.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-08">8 Dec 2026</time><span class="contrib-ref">PR #1858</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-llm">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">02</span>
+          <h2 class="contrib-project" id="c-llm"><a href="https://github.com/simonw/llm" target="_blank" rel="noopener">LLM</a></h2>
+          <span class="contrib-repo">github.com/simonw/llm</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/simonw/llm/pull/2004" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">One turn cannot be asked for without the conversation&#x27;s tools</span>
+              <span class="contrib-desc">The four prompt and chain methods resolved their tools with a truthiness check, so an empty list fell back to the conversation&#x27;s defaults and a caller could not run one turn without tools; an explicit empty list now means none, and leaving the argument out still inherits them.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-08">8 Dec 2026</time><span class="contrib-ref">PR #2004</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-flutter3d">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">03</span>
+          <h2 class="contrib-project" id="c-flutter3d"><a href="https://github.com/pleiondev/flutter3d" target="_blank" rel="noopener">flutter3d</a></h2>
+          <span class="contrib-repo">github.com/pleiondev/flutter3d</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/pleiondev/flutter3d/pull/93" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A Windows build stops on a shader that is in the package</span>
+              <span class="contrib-desc">The shader map was keyed by the path the host reported, so on Windows every key carried backslashes while the manifest spells the same files with forward slashes, and the build failed naming a shader that was there; the key is now the manifest&#x27;s spelling, whatever the host uses.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-08">8 Dec 2026</time><span class="contrib-ref">PR #93</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-livekit">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">04</span>
+          <h2 class="contrib-project" id="c-livekit"><a href="https://github.com/livekit/client-sdk-flutter" target="_blank" rel="noopener">LiveKit Flutter SDK</a></h2>
+          <span class="contrib-repo">github.com/livekit/client-sdk-flutter</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/livekit/client-sdk-flutter/pull/1338" target="_blank" rel="noopener">
+            <span class="contrib-status is-merged">Merged</span>
+            <span class="contrib-main">
+              <span class="contrib-title">Permission changes in a call now reach every participant</span>
+              <span class="contrib-desc">A participant whose permissions changed used to be the only one told about it, and the event fired even when nothing had changed; now everyone in the call gets the update, and permissions that stay the same stay quiet.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #1338</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-marionette">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">05</span>
+          <h2 class="contrib-project" id="c-marionette"><a href="https://github.com/leancodepl/marionette_mcp" target="_blank" rel="noopener">LeanCode Marionette</a></h2>
+          <span class="contrib-repo">github.com/leancodepl/marionette_mcp</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/leancodepl/marionette_mcp/pull/164" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">The CLI exits quietly when the program reading its output hangs up</span>
+              <span class="contrib-desc">Marionette&#x27;s command line tool died with an unhandled error whenever the program on the other end of its output pipe closed first; it now exits with the code git and grep use for that case, and a test spawns the CLI and closes the pipe to prove it.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #164</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-edge-ai">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">06</span>
+          <h2 class="contrib-project" id="c-edge-ai"><a href="https://github.com/DenisovAV/flutter_edge_ai" target="_blank" rel="noopener">flutter_edge_ai</a></h2>
+          <span class="contrib-repo">github.com/DenisovAV/flutter_edge_ai</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/issues/882" target="_blank" rel="noopener">
+            <span class="contrib-status is-proposal">Proposal</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A generation that fails leaves the session refusing everything after it</span>
+              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it starts as a design proposal on the issue with no code yet.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">Issue #882</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+    <p class="contrib-back"><a href="../#contributions">&larr; Back to the portfolio</a></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-row">
+    <p>&copy; <span id="year">2026</span> Mohamed Ghoniem. All rights reserved.</p>
+    <p><a href="../">Portfolio</a> &middot; <a href="../ai-projects/">AI work</a> &middot; <a href="#main">Back to top &uarr;</a></p>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=13" defer></script>
+</body>
+</html>
