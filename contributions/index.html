@@ -70,7 +70,7 @@
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
       <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">1</strong><span>merged</span></button></li>
       <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">7</strong><span>open upstream</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">6</strong><span>projects</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">7</strong><span>projects</span></button></li>
     </ul>
     <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
   </section>
@@ -231,6 +231,26 @@
               <span class="contrib-desc">Marionette&#x27;s command line tool died with an unhandled error whenever the program on the other end of its output pipe closed first; it now exits with the code git and grep use for that case, and a test spawns the CLI and closes the pipe to prove it.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #164</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-pydantic-ai">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">07</span>
+          <h2 class="contrib-project" id="c-pydantic-ai"><a href="https://github.com/pydantic/pydantic-ai" target="_blank" rel="noopener">pydantic-ai</a></h2>
+          <span class="contrib-repo">github.com/pydantic/pydantic-ai</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/pydantic/pydantic-ai/pull/16471" target="_blank" rel="noopener">
+            <span class="contrib-status is-closed">Closed</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A PDF prompt to a Cloudflare chat model is refused instead of sent</span>
+              <span class="contrib-desc">The Cloudflare profile already said documents were unsupported, but the OpenAI-compatible adapter only refused one when its own flag was off, so a PDF in a prompt was mapped to a file part and sent to Workers AI; the profile now turns that flag off, so the adapter raises before the request, and a test holds the refusal.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #16471</span></span>
           </a>
         </li>
         </ol>
