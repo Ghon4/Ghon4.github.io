@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement;r.classList.add('js');r.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(!t)t='dark';r.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=19">
+<link rel="stylesheet" href="../assets/css/style.css?v=20">
 </head>
 <body class="case-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,16 +62,86 @@
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
       <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">1</strong><span>merged</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">5</strong><span>open upstream</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">7</strong><span>open upstream</span></button></li>
       <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">6</strong><span>projects</span></button></li>
     </ul>
     <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
   </section>
   <div class="container contrib-body" id="contrib-list">
 
-      <section class="contrib-group reveal" aria-labelledby="c-very-good-cli">
+      <section class="contrib-group reveal" aria-labelledby="c-edge-ai">
         <div class="contrib-group-head">
           <span class="contrib-idx" aria-hidden="true">01</span>
+          <h2 class="contrib-project" id="c-edge-ai"><a href="https://github.com/DenisovAV/flutter_edge_ai" target="_blank" rel="noopener">flutter_edge_ai</a></h2>
+          <span class="contrib-repo">github.com/DenisovAV/flutter_edge_ai</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/pull/1000" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A turn that overflows the context window ends as a context limit and keeps the session</span>
+              <span class="contrib-desc">The session is cloned at the start of every turn, so a refusal restores the conversation as the previous turn left it, and the turn ends as a context limit instead of leaving the session unable to answer anything afterwards.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="contrib-ref">PR #1000</span></span>
+          </a>
+        </li>
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/issues/882" target="_blank" rel="noopener">
+            <span class="contrib-status is-proposal">Proposal</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A generation that fails leaves the session refusing everything after it</span>
+              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it starts as a design proposal on the issue with no code yet.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">Issue #882</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-livekit">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">02</span>
+          <h2 class="contrib-project" id="c-livekit"><a href="https://github.com/livekit/client-sdk-flutter" target="_blank" rel="noopener">LiveKit Flutter SDK</a></h2>
+          <span class="contrib-repo">github.com/livekit/client-sdk-flutter</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/livekit/client-sdk-flutter/pull/1358" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A track processor's onPublish runs outside the publish lock</span>
+              <span class="contrib-desc">A track's processor callback is third-party code and can wait on a server round trip, and it ran inside the serial runner that queues every publish, unpublish and mute; a processor that never finished left a live microphone that could not be muted for the rest of the session, so the callback now runs after the publication is registered and off the runner.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-10">10 Dec 2026</time><span class="contrib-ref">PR #1358</span></span>
+          </a>
+        </li>
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/livekit/client-sdk-flutter/pull/1357" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A muted microphone is republished after a reconnect without starting its capture</span>
+              <span class="contrib-desc">With stopAudioCaptureOnMute on, muting stops and disposes the audio track, and after a full reconnect the republish attached that stopped track, so the transceiver could not be created and the microphone stayed unpublished for the rest of the session; a muted track is now published without a media track, and unmuting starts a new capture on the sender.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-10">10 Dec 2026</time><span class="contrib-ref">PR #1357</span></span>
+          </a>
+        </li>
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/livekit/client-sdk-flutter/pull/1338" target="_blank" rel="noopener">
+            <span class="contrib-status is-merged">Merged</span>
+            <span class="contrib-main">
+              <span class="contrib-title">Permission changes in a call now reach every participant</span>
+              <span class="contrib-desc">A participant whose permissions changed used to be the only one told about it, and the event fired even when nothing had changed; now everyone in the call gets the update, and permissions that stay the same stay quiet.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #1338</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-very-good-cli">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">03</span>
           <h2 class="contrib-project" id="c-very-good-cli"><a href="https://github.com/VeryGoodOpenSource/very_good_cli" target="_blank" rel="noopener">Very Good CLI</a></h2>
           <span class="contrib-repo">github.com/VeryGoodOpenSource/very_good_cli</span>
         </div>
@@ -91,7 +161,7 @@
 
       <section class="contrib-group reveal" aria-labelledby="c-llm">
         <div class="contrib-group-head">
-          <span class="contrib-idx" aria-hidden="true">02</span>
+          <span class="contrib-idx" aria-hidden="true">04</span>
           <h2 class="contrib-project" id="c-llm"><a href="https://github.com/simonw/llm" target="_blank" rel="noopener">LLM</a></h2>
           <span class="contrib-repo">github.com/simonw/llm</span>
         </div>
@@ -111,11 +181,21 @@
 
       <section class="contrib-group reveal" aria-labelledby="c-flutter3d">
         <div class="contrib-group-head">
-          <span class="contrib-idx" aria-hidden="true">03</span>
+          <span class="contrib-idx" aria-hidden="true">05</span>
           <h2 class="contrib-project" id="c-flutter3d"><a href="https://github.com/pleiondev/flutter3d" target="_blank" rel="noopener">flutter3d</a></h2>
           <span class="contrib-repo">github.com/pleiondev/flutter3d</span>
         </div>
         <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/pleiondev/flutter3d/pull/94" target="_blank" rel="noopener">
+            <span class="contrib-status is-closed">Closed</span>
+            <span class="contrib-main">
+              <span class="contrib-title">pointer_lock declares android and ios with the Dart-only backend</span>
+              <span class="contrib-desc">pub.dev reads the pubspec and not the code, so a package whose code answers that it cannot capture on every platform but macOS was listed for macOS alone, and every package depending on it inherited that; android and ios are now declared against a backend that already gives that answer, with no native side.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-08">8 Dec 2026</time><span class="contrib-ref">PR #94</span></span>
+          </a>
+        </li>
         <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/pleiondev/flutter3d/pull/93" target="_blank" rel="noopener">
             <span class="contrib-status is-open">Open</span>
@@ -129,29 +209,9 @@
         </ol>
       </section>
 
-      <section class="contrib-group reveal" aria-labelledby="c-livekit">
-        <div class="contrib-group-head">
-          <span class="contrib-idx" aria-hidden="true">04</span>
-          <h2 class="contrib-project" id="c-livekit"><a href="https://github.com/livekit/client-sdk-flutter" target="_blank" rel="noopener">LiveKit Flutter SDK</a></h2>
-          <span class="contrib-repo">github.com/livekit/client-sdk-flutter</span>
-        </div>
-        <ol class="contrib-list">
-        <li class="contrib-item">
-          <a class="contrib-row" href="https://github.com/livekit/client-sdk-flutter/pull/1338" target="_blank" rel="noopener">
-            <span class="contrib-status is-merged">Merged</span>
-            <span class="contrib-main">
-              <span class="contrib-title">Permission changes in a call now reach every participant</span>
-              <span class="contrib-desc">A participant whose permissions changed used to be the only one told about it, and the event fired even when nothing had changed; now everyone in the call gets the update, and permissions that stay the same stay quiet.</span>
-            </span>
-            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #1338</span></span>
-          </a>
-        </li>
-        </ol>
-      </section>
-
       <section class="contrib-group reveal" aria-labelledby="c-marionette">
         <div class="contrib-group-head">
-          <span class="contrib-idx" aria-hidden="true">05</span>
+          <span class="contrib-idx" aria-hidden="true">06</span>
           <h2 class="contrib-project" id="c-marionette"><a href="https://github.com/leancodepl/marionette_mcp" target="_blank" rel="noopener">LeanCode Marionette</a></h2>
           <span class="contrib-repo">github.com/leancodepl/marionette_mcp</span>
         </div>
@@ -164,26 +224,6 @@
               <span class="contrib-desc">Marionette&#x27;s command line tool died with an unhandled error whenever the program on the other end of its output pipe closed first; it now exits with the code git and grep use for that case, and a test spawns the CLI and closes the pipe to prove it.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #164</span></span>
-          </a>
-        </li>
-        </ol>
-      </section>
-
-      <section class="contrib-group reveal" aria-labelledby="c-edge-ai">
-        <div class="contrib-group-head">
-          <span class="contrib-idx" aria-hidden="true">06</span>
-          <h2 class="contrib-project" id="c-edge-ai"><a href="https://github.com/DenisovAV/flutter_edge_ai" target="_blank" rel="noopener">flutter_edge_ai</a></h2>
-          <span class="contrib-repo">github.com/DenisovAV/flutter_edge_ai</span>
-        </div>
-        <ol class="contrib-list">
-        <li class="contrib-item">
-          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/issues/882" target="_blank" rel="noopener">
-            <span class="contrib-status is-proposal">Proposal</span>
-            <span class="contrib-main">
-              <span class="contrib-title">A generation that fails leaves the session refusing everything after it</span>
-              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it starts as a design proposal on the issue with no code yet.</span>
-            </span>
-            <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">Issue #882</span></span>
           </a>
         </li>
         </ol>
@@ -257,6 +297,29 @@
     }
   }
 
+  function setCount(key, n){
+    var el = stats.querySelector('[data-count="' + key + '"]');
+    if (!el) return;
+    el.textContent = String(n);
+    if (key === 'projects') {
+      var lbl = el.parentNode.querySelector('span');
+      if (lbl) lbl.textContent = n === 1 ? 'project' : 'projects';
+    }
+  }
+
+  // The three counts are counted from the rows on the page, never typed in by hand,
+  // so they cannot drift from what the list holds.
+  function countTotals(){
+    var merged = 0, open = 0;
+    [].slice.call(document.querySelectorAll('#contrib-list .contrib-item')).forEach(function(r){
+      if (r.querySelector('.contrib-status.is-merged')) { merged++; }
+      else if (r.querySelector('.contrib-status.is-open')) { open++; }
+    });
+    setCount('merged', merged);
+    setCount('open', open);
+    setCount('projects', groups.length);
+  }
+
   function fromHash(){
     var h = (location.hash || '').replace('#', '');
     return (h === 'merged' || h === 'open' || h === 'projects') ? h : null;
@@ -291,6 +354,7 @@
   window.addEventListener('popstate', function(){ render(fromHash()); });
   window.addEventListener('hashchange', function(){ render(fromHash()); });
 
+  countTotals();
   var initial = fromHash();
   apply(initial);
   if (initial) { resetScroll(); window.requestAnimationFrame(resetScroll); }
