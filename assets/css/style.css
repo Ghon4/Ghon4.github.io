@@ -1292,3 +1292,18 @@ html.intro-done .site-intro{display:none}
 .ai-links{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .ai-live-link{position:relative;z-index:1;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 .ai-live-link:hover{text-decoration:underline}
+
+/* Contributions: the counts double as filters */
+.contrib-filter{display:flex;align-items:baseline;gap:8px;margin:0;padding:0;border:0;background:none;
+  font:inherit;color:inherit;cursor:pointer;border-radius:4px;
+  box-shadow:0 2px 0 transparent;transition:box-shadow var(--dur) var(--ease)}
+.contrib-filter:hover strong,.contrib-filter:hover span{color:var(--text)}
+.contrib-filter:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.contrib-filter[aria-pressed="true"] strong,.contrib-filter[aria-pressed="true"] span{color:var(--accent)}
+.contrib-filter[aria-pressed="true"]{box-shadow:0 2px 0 var(--accent)}
+.contrib-sum{display:none;margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+body.is-projects .contrib-sum{display:inline}
+body.is-projects .contrib-repo{margin-left:0}
+body.is-projects .contrib-list{display:none}
+body.is-projects .contrib-group{padding-bottom:14px}
+.contrib-body{overflow-anchor:none}

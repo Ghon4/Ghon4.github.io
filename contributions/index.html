@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement;r.classList.add('js');r.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(!t)t='dark';r.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=18">
+<link rel="stylesheet" href="../assets/css/style.css?v=19">
 </head>
 <body class="case-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,13 +60,14 @@
     <span class="eyebrow">Contributions</span>
     <h1 class="contrib-h1">Where my fixes landed</h1>
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
-    <ul class="contrib-stats">
-      <li><strong>1</strong><span>merged</span></li>
-      <li><strong>5</strong><span>open upstream</span></li>
-      <li><strong>6</strong><span>projects</span></li>
+    <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
+      <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">1</strong><span>merged</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">5</strong><span>open upstream</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">6</strong><span>projects</span></button></li>
     </ul>
+    <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
   </section>
-  <div class="container contrib-body">
+  <div class="container contrib-body" id="contrib-list">
 
       <section class="contrib-group reveal" aria-labelledby="c-very-good-cli">
         <div class="contrib-group-head">
@@ -198,5 +199,95 @@
   </div>
 </footer>
 <script src="../assets/js/main.js?v=13" defer></script>
+<script>
+(function(){
+  var stats = document.getElementById('contrib-stats');
+  if (!stats) return;
+  var buttons = [].slice.call(stats.querySelectorAll('.contrib-filter'));
+  var groups = [].slice.call(document.querySelectorAll('#contrib-list .contrib-group'));
+  var live = document.getElementById('contrib-live');
+  var state = null;
+
+  function statusOf(row){
+    return row.querySelector('.contrib-status.is-merged') ? 'merged' : 'open';
+  }
+
+  groups.forEach(function(g){
+    var head = g.querySelector('.contrib-group-head');
+    if (head) {
+      var sum = document.createElement('span');
+      sum.className = 'contrib-sum';
+      head.appendChild(sum);
+    }
+  });
+
+  function apply(next){
+    state = next;
+    document.body.classList.toggle('is-projects', state === 'projects');
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === state ? 'true' : 'false');
+    });
+
+    var totals = {merged: 0, open: 0, projects: 0};
+    groups.forEach(function(g){
+      var rows = [].slice.call(g.querySelectorAll('.contrib-item'));
+      var merged = 0, open = 0, shown = 0, shownMerged = 0, shownOpen = 0;
+      rows.forEach(function(r){
+        var st = statusOf(r);
+        if (st === 'merged') { merged++; } else { open++; }
+        var show = !state ? true : (state === 'projects' ? false : st === state);
+        r.hidden = !show;
+        if (show) { shown++; if (st === 'merged') { shownMerged++; } else { shownOpen++; } }
+      });
+      var empty = state && state !== 'projects' && shown === 0;
+      g.hidden = !!empty;
+      if (!empty) totals.projects++;
+      var byStatus = (state === 'merged' || state === 'open');
+      totals.merged += byStatus ? shownMerged : merged;
+      totals.open += byStatus ? shownOpen : open;
+      var sum = g.querySelector('.contrib-sum');
+      if (sum) {
+        var parts = [];
+        if (merged) parts.push(merged + ' merged');
+        if (open) parts.push(open + ' open');
+        sum.textContent = parts.join(' \u00b7 ');
+      }
+    });
+
+    ['merged', 'open', 'projects'].forEach(function(k){
+      var el = stats.querySelector('[data-count="' + k + '"]');
+      if (el) el.textContent = String(totals[k]);
+    });
+
+    if (live) {
+      var n, label;
+      if (state === 'merged') { n = totals.merged; label = n === 1 ? 'merged change' : 'merged changes'; }
+      else if (state === 'open') { n = totals.open; label = n === 1 ? 'open change' : 'open changes'; }
+      else if (state === 'projects') { n = totals.projects; label = n === 1 ? 'project' : 'projects'; }
+      else { n = totals.merged + totals.open; label = n === 1 ? 'change' : 'changes'; }
+      live.textContent = 'Showing ' + n + ' ' + label + '.';
+    }
+  }
+
+  function fromHash(){
+    var h = (location.hash || '').replace('#', '');
+    return (h === 'merged' || h === 'open' || h === 'projects') ? h : null;
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      var next = (state === f) ? null : f;
+      var url = next ? '#' + next : location.pathname + location.search;
+      history.pushState(null, '', url);
+      apply(next);
+    });
+  });
+
+  window.addEventListener('popstate', function(){ apply(fromHash()); });
+  window.addEventListener('hashchange', function(){ apply(fromHash()); });
+  apply(fromHash());
+})();
+</script>
 </body>
 </html>
