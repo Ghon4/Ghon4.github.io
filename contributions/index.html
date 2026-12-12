@@ -91,7 +91,7 @@
             <span class="contrib-status is-proposal">Proposal</span>
             <span class="contrib-main">
               <span class="contrib-title">A generation that fails leaves the session refusing everything after it</span>
-              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it starts as a design proposal on the issue with no code yet.</span>
+              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it started as a design proposal on the issue; the pull request above is the shape agreed there.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">Issue #882</span></span>
           </a>
@@ -249,7 +249,11 @@
   var state = null;
 
   function statusOf(row){
-    return row.querySelector('.contrib-status.is-merged') ? 'merged' : 'open';
+    var chip = row.querySelector('.contrib-status');
+    if (!chip) return 'other';
+    if (chip.classList.contains('is-merged')) return 'merged';
+    if (chip.classList.contains('is-open')) return 'open';
+    return 'other';
   }
 
   groups.forEach(function(g){
@@ -274,7 +278,7 @@
       var merged = 0, open = 0, shown = 0;
       rows.forEach(function(r){
         var st = statusOf(r);
-        if (st === 'merged') { merged++; } else { open++; }
+        if (st === 'merged') { merged++; } else if (st === 'open') { open++; }
         var show = !state ? true : (state === 'projects' ? false : st === state);
         r.hidden = !show;
         if (show) shown++;
