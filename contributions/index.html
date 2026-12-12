@@ -221,6 +221,7 @@
     }
   });
 
+  // The three counts are totals of what exists and never change with the filter.
   function apply(next){
     state = next;
     document.body.classList.toggle('is-projects', state === 'projects');
@@ -228,23 +229,17 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-filter') === state ? 'true' : 'false');
     });
 
-    var totals = {merged: 0, open: 0, projects: 0};
     groups.forEach(function(g){
       var rows = [].slice.call(g.querySelectorAll('.contrib-item'));
-      var merged = 0, open = 0, shown = 0, shownMerged = 0, shownOpen = 0;
+      var merged = 0, open = 0, shown = 0;
       rows.forEach(function(r){
         var st = statusOf(r);
         if (st === 'merged') { merged++; } else { open++; }
         var show = !state ? true : (state === 'projects' ? false : st === state);
         r.hidden = !show;
-        if (show) { shown++; if (st === 'merged') { shownMerged++; } else { shownOpen++; } }
+        if (show) shown++;
       });
-      var empty = state && state !== 'projects' && shown === 0;
-      g.hidden = !!empty;
-      if (!empty) totals.projects++;
-      var byStatus = (state === 'merged' || state === 'open');
-      totals.merged += byStatus ? shownMerged : merged;
-      totals.open += byStatus ? shownOpen : open;
+      g.hidden = !!(state && state !== 'projects' && shown === 0);
       var sum = g.querySelector('.contrib-sum');
       if (sum) {
         var parts = [];
@@ -254,23 +249,11 @@
       }
     });
 
-    ['merged', 'open', 'projects'].forEach(function(k){
-      var el = stats.querySelector('[data-count="' + k + '"]');
-      if (!el) return;
-      el.textContent = String(totals[k]);
-      if (k === 'projects') {
-        var lbl = el.parentNode.querySelector('span');
-        if (lbl) lbl.textContent = totals[k] === 1 ? 'project' : 'projects';
-      }
-    });
-
     if (live) {
-      var n, label;
-      if (state === 'merged') { n = totals.merged; label = n === 1 ? 'merged change' : 'merged changes'; }
-      else if (state === 'open') { n = totals.open; label = n === 1 ? 'open change' : 'open changes'; }
-      else if (state === 'projects') { n = totals.projects; label = n === 1 ? 'project' : 'projects'; }
-      else { n = totals.merged + totals.open; label = n === 1 ? 'change' : 'changes'; }
-      live.textContent = 'Showing ' + n + ' ' + label + '.';
+      live.textContent = state === 'merged' ? 'Showing merged changes only.'
+        : state === 'open' ? 'Showing open changes only.'
+        : state === 'projects' ? 'Showing every project.'
+        : 'Showing every change.';
     }
   }
 
@@ -279,19 +262,38 @@
     return (h === 'merged' || h === 'open' || h === 'projects') ? h : null;
   }
 
+  // Put the top of the page back where it sits on the unfiltered page, so the
+  // breadcrumb and H1 never end up under the fixed header.
+  function resetScroll(){
+    var html = document.documentElement;
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prev;
+  }
+
+  function render(next){
+    resetScroll();
+    apply(next);
+    resetScroll();
+  }
+
   buttons.forEach(function(b){
     b.addEventListener('click', function(){
       var f = b.getAttribute('data-filter');
       var next = (state === f) ? null : f;
       var url = next ? '#' + next : location.pathname + location.search;
       history.pushState(null, '', url);
-      apply(next);
+      render(next);
     });
   });
 
-  window.addEventListener('popstate', function(){ apply(fromHash()); });
-  window.addEventListener('hashchange', function(){ apply(fromHash()); });
-  apply(fromHash());
+  window.addEventListener('popstate', function(){ render(fromHash()); });
+  window.addEventListener('hashchange', function(){ render(fromHash()); });
+
+  var initial = fromHash();
+  apply(initial);
+  if (initial) { resetScroll(); window.requestAnimationFrame(resetScroll); }
 })();
 </script>
 </body>
