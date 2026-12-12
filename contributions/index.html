@@ -256,7 +256,12 @@
 
     ['merged', 'open', 'projects'].forEach(function(k){
       var el = stats.querySelector('[data-count="' + k + '"]');
-      if (el) el.textContent = String(totals[k]);
+      if (!el) return;
+      el.textContent = String(totals[k]);
+      if (k === 'projects') {
+        var lbl = el.parentNode.querySelector('span');
+        if (lbl) lbl.textContent = totals[k] === 1 ? 'project' : 'projects';
+      }
     });
 
     if (live) {
