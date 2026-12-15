@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ghoniem">
 <meta property="og:title" content="Contributions — Mohamed Ghoniem">
-<meta property="og:description" content="Six changes in other people's projects: one merged in the LiveKit Flutter SDK, five open upstream. Each row links to the pull request or issue.">
+<meta property="og:description" content="Nine changes in other people's projects: three merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and six open upstream. Each row links to the pull request or issue.">
 <meta property="og:url" content="https://ghon4.github.io/contributions/">
 <meta property="og:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 1 merged, 5 open, 6 projects.">
+<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 3 merged, 6 open, 8 projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contributions — Mohamed Ghoniem">
-<meta name="twitter:description" content="Six changes in other people's projects: one merged in the LiveKit Flutter SDK, five open upstream. Each row links to the pull request or issue.">
+<meta name="twitter:description" content="Nine changes in other people's projects: three merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and six open upstream. Each row links to the pull request or issue.">
 <meta name="twitter:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
-<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 1 merged, 5 open, 6 projects.">
+<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 3 merged, 6 open, 8 projects.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -68,9 +68,9 @@
     <h1 class="contrib-h1">Where my fixes landed</h1>
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
-      <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">1</strong><span>merged</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">7</strong><span>open upstream</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">7</strong><span>projects</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">3</strong><span>merged</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">6</strong><span>open upstream</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">8</strong><span>projects</span></button></li>
     </ul>
     <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
   </section>
@@ -85,12 +85,12 @@
         <ol class="contrib-list">
         <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/pull/1000" target="_blank" rel="noopener">
-            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-status is-merged">Merged</span>
             <span class="contrib-main">
               <span class="contrib-title">A turn that overflows the context window ends as a context limit and keeps the session</span>
               <span class="contrib-desc">The session is cloned at the start of every turn, so a refusal restores the conversation as the previous turn left it, and the turn ends as a context limit instead of leaving the session unable to answer anything afterwards.</span>
             </span>
-            <span class="contrib-meta"><time datetime="2026-12-11">11 Dec 2026</time><span class="contrib-ref">PR #1000</span></span>
+            <span class="contrib-meta"><time datetime="2026-12-14">14 Dec 2026</time><span class="contrib-ref">PR #1000</span></span>
           </a>
         </li>
         <li class="contrib-item">
@@ -155,12 +155,12 @@
         <ol class="contrib-list">
         <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/VeryGoodOpenSource/very_good_cli/pull/1858" target="_blank" rel="noopener">
-            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-status is-merged">Merged</span>
             <span class="contrib-main">
               <span class="contrib-title">An unreadable lock entry is dropped and the licence check runs on less</span>
               <span class="contrib-desc">Every lock entry was parsed inside a bare catch, so an entry with a missing or unexpected field was thrown away and the packages check licenses command ran on fewer dependencies than the file declares, without saying so; each field is now checked, and a bad entry stops the command with an error that names it.</span>
             </span>
-            <span class="contrib-meta"><time datetime="2026-12-08">8 Dec 2026</time><span class="contrib-ref">PR #1858</span></span>
+            <span class="contrib-meta"><time datetime="2026-12-14">14 Dec 2026</time><span class="contrib-ref">PR #1858</span></span>
           </a>
         </li>
         </ol>
@@ -251,6 +251,26 @@
               <span class="contrib-desc">The Cloudflare profile already said documents were unsupported, but the OpenAI-compatible adapter only refused one when its own flag was off, so a PDF in a prompt was mapped to a file part and sent to Workers AI; the profile now turns that flag off, so the adapter raises before the request, and a test holds the refusal.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">PR #16471</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-serverpod">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">08</span>
+          <h2 class="contrib-project" id="c-serverpod"><a href="https://github.com/serverpod/serverpod" target="_blank" rel="noopener">Serverpod</a></h2>
+          <span class="contrib-repo">github.com/serverpod/serverpod</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/serverpod/serverpod/pull/6127" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A password that is set reads as missing on Windows</span>
+              <span class="contrib-desc">On Windows every variable name comes back in upper case, so SERVERPOD_PASSWORD_database arrived as the key DATABASE while the config looked up database, and loading the config threw a missing-password error for a variable the user had just set; a prefixed name that matches a known key without case is now restored to that key&#x27;s casing. Its checks are red on the project&#x27;s own Windows runner, where the Flutter setup fails before the tests run.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-13">13 Dec 2026</time><span class="contrib-ref">PR #6127</span></span>
           </a>
         </li>
         </ol>
