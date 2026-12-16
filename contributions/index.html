@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ghoniem">
 <meta property="og:title" content="Contributions — Mohamed Ghoniem">
-<meta property="og:description" content="Nine changes in other people's projects: three merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and six open upstream. Each row links to the pull request or issue.">
+<meta property="og:description" content="Ten changes in other people's projects: three merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and seven open upstream. Each row links to the pull request or issue.">
 <meta property="og:url" content="https://ghon4.github.io/contributions/">
 <meta property="og:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 3 merged, 6 open, 8 projects.">
+<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 3 merged, 7 open, 8 projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contributions — Mohamed Ghoniem">
-<meta name="twitter:description" content="Nine changes in other people's projects: three merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and six open upstream. Each row links to the pull request or issue.">
+<meta name="twitter:description" content="Ten changes in other people's projects: three merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and seven open upstream. Each row links to the pull request or issue.">
 <meta name="twitter:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
-<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 3 merged, 6 open, 8 projects.">
+<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 3 merged, 7 open, 8 projects.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -69,7 +69,7 @@
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
       <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">3</strong><span>merged</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">6</strong><span>open upstream</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">7</strong><span>open upstream</span></button></li>
       <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">8</strong><span>projects</span></button></li>
     </ul>
     <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
@@ -153,6 +153,16 @@
           <span class="contrib-repo">github.com/VeryGoodOpenSource/very_good_cli</span>
         </div>
         <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/VeryGoodOpenSource/very_good_cli/pull/1877" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A malformed pubspec and a bug in the parser itself are caught by the same handler</span>
+              <span class="contrib-desc">The pubspec parsers caught everything, their own defects included, so a real bug looked exactly like a bad file and was swallowed the same way; they now catch only what malformed input throws, and a document that is not a map is turned away before the generated parser&#x27;s casts run.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-15">15 Dec 2026</time><span class="contrib-ref">PR #1877</span></span>
+          </a>
+        </li>
         <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/VeryGoodOpenSource/very_good_cli/pull/1858" target="_blank" rel="noopener">
             <span class="contrib-status is-merged">Merged</span>
