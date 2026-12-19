@@ -168,14 +168,14 @@
 <section id="ai" aria-labelledby="ai-title">
   <div class="container">
     <div class="section-head reveal"><span class="eyebrow">AI work</span><h2 id="ai-title">Four AI systems, built end to end</h2>
-      <p>Four systems I built end to end, each around a boundary: retrieval that answers only from its sources, an agent that stops until a person approves, a bot that books nothing on its own, a model that stays on the phone.</p></div>
+      <p>Four systems I built end to end, each around a boundary: RAG that answers only from its sources, an MCP agent that stops until a person approves, a bot that books nothing on its own, a model that stays on the phone.</p></div>
     <ol class="contrib-list ai-list reveal">
       <li class="contrib-item">
         <div class="contrib-row ai-row">
           <span class="contrib-status ai-chip">01 · Retrieval</span>
           <span class="contrib-main">
             <a class="contrib-title ai-stretch" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">Document chat</a>
-            <span class="contrib-desc">Refuses any question the documents do not cover, before the model is called.</span>
+            <span class="contrib-desc">RAG with citations: it refuses anything the documents do not cover, before the model is called, and a 53-question eval gate holds it.</span>
           </span>
           <span class="contrib-meta"><span class="ai-stat">53/53 evals</span><span class="ai-links"><a class="ai-live-link" href="https://document-chat-rag-vnid.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><span class="ai-go">Case study &rarr;</span></span></span>
         </div>
@@ -185,7 +185,7 @@
           <span class="contrib-status ai-chip">02 · Agent</span>
           <span class="contrib-main">
             <a class="contrib-title ai-stretch" href="https://ghon4.github.io/ai-projects/work/bounded-agent/">Bounded agent</a>
-            <span class="contrib-desc">One action, one repository, one issue, and nothing moves without approval.</span>
+            <span class="contrib-desc">An MCP tool server gives it one action: create one issue in one repository, and nothing moves without approval.</span>
           </span>
           <span class="contrib-meta"><span class="ai-stat">8 attacks refused</span><span class="ai-links"><span class="ai-go">Case study &rarr;</span></span></span>
         </div>
