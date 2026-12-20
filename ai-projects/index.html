@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI work — Mohamed Ghoniem</title>
-<meta name="description" content="Four AI systems built end to end: on-device summarization in Flutter, a document-grounded RAG service that cites its sources or refuses, an agent that can create one GitHub issue and nothing else until a person approves, and an Arabic-first Telegram booking bot that asks the business owner before it books.">
+<meta name="description" content="Five AI systems built end to end: on-device summarization in Flutter, a document-grounded RAG service that cites its sources or refuses, an agent that can create one GitHub issue and nothing else until a person approves, an Arabic-first Telegram booking bot that asks the business owner before it books, and a white-label assistant that answers a business's customers from that business's own documents.">
 <link rel="canonical" href="https://ghon4.github.io/ai-projects/">
 <meta name="theme-color" content="#07130d" id="theme-color">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -46,18 +46,18 @@
 <main id="main">
   <section class="hero wrap">
     <p class="eyebrow">AI engineering · 2026</p>
-    <h1>Four AI systems, built end to end</h1>
-    <p class="lede">A Flutter app that summarizes on the phone, a FastAPI RAG service that answers only from documents and cites them, an MCP agent that can create one GitHub issue and nothing else until a person approves it, and an Arabic-first booking bot that asks the business owner before it books anything. <strong>Free-tier models, no paid infrastructure, and an eval or an attack suite behind each one.</strong></p>
+    <h1>Five AI systems, built end to end</h1>
+    <p class="lede">A Flutter app that summarizes on the phone, a FastAPI RAG service that answers only from documents and cites them, an MCP agent that can create one GitHub issue and nothing else until a person approves it, an Arabic-first booking bot that asks the business owner before it books anything, and a white-label customer assistant that answers from one business's own documents in Arabic and English and runs a second business off the same process. <strong>Free-tier models, no paid infrastructure, and an eval or an attack suite behind each one.</strong></p>
     <dl class="spec">
-      <div><dt>Projects</dt><dd>4, shipped</dd></div>
-      <div><dt>Tests</dt><dd>1,386</dd></div>
+      <div><dt>Projects</dt><dd>5, shipped</dd></div>
+      <div><dt>Tests</dt><dd>1,489</dd></div>
       <div><dt>Eval questions</dt><dd>53, all passing</dd></div>
       <div><dt>Infra bill</dt><dd>$0 / month</dd></div>
     </dl>
   </section>
 
   <section class="wrap" id="projects">
-    <div class="sec-head"><span class="sec-num">01</span><h2>The four</h2></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The five</h2></div>
     <div class="cards">
       <article class="card">
         <div class="idx">01</div>
@@ -102,15 +102,25 @@
         </div>
         <div class="go"><a href="work/booking-operator/">Case study →</a></div>
       </article>
+      <article class="card">
+        <div class="idx">05</div>
+        <div>
+          <h3><a href="work/docassist/">Docassist</a></h3>
+          <p class="stack">Python · FastAPI · SQLite · RAG · Gemini API · multi-tenant</p>
+          <p>A white-label assistant that answers a business's customers from that business's own documents, in Arabic and English, with the document and page on every answer and a refusal when the documents do not cover the question. A second business is a folder and a record, not a code change: a furniture showroom went in that way in 56 seconds.</p>
+          <figure class="shot shot--wide"><img src="work/docassist/5-docassist-arabic.png" alt="The Arabic demo answering a price question, with the check-up price, the children's price and the citation to the clinic's prices document, page 1." loading="lazy"></figure>
+        </div>
+        <div class="go"><a href="work/docassist/">Case study →</a></div>
+      </article>
     </div>
   </section>
 
   <section class="wrap" id="shared">
-    <div class="sec-head"><span class="sec-num">02</span><h2>What is the same in all four</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>What is the same in all five</h2></div>
     <div class="prose">
       <ul>
         <li><strong>Free tier only.</strong> Gemini's free API, a free Neon database, no server to pay for. Every project states what that costs in limits, not only in money.</li>
-        <li><strong>Something that scores the behaviour, committed next to the code.</strong> A 53-question eval with a regression gate, a 97-test suite over the network boundary, a 35-test suite over the booking flow, and eight scripted injection attacks that try to make the agent act without approval.</li>
+        <li><strong>Something that scores the behaviour, committed next to the code.</strong> A 53-question eval with a regression gate, a 97-test suite over the network boundary, a 35-test suite over the booking flow, a 103-test suite over a two-business assistant, and eight scripted injection attacks that try to make the agent act without approval.</li>
         <li><strong>Numbers come from a run, not from an estimate.</strong> Every latency, pass rate and count on these pages is from a committed report, a test run or a recorded take. Where there is no measurement, the page says so.</li>
         <li><strong>Limits written down.</strong> Each case study ends with what the thing is not, and what I would change first.</li>
       </ul>
@@ -120,7 +130,7 @@
   <section class="wrap" id="limits">
     <div class="sec-head"><span class="sec-num">03</span><h2>What is not here</h2></div>
     <div class="prose">
-      <p>No AWS. It is the next thing on the list and it has not started. No fine-tuning: I skipped it on purpose, because these four are about systems that hold a boundary, not about training a model. No authentication anywhere: users are plain names, which isolates data between them but proves nothing about who they are. One corpus of eight documents, and an on-device path that has never run on hardware I could hold.</p>
+      <p>No AWS. It is the next thing on the list and it has not started. No fine-tuning: I skipped it on purpose, because these five are about systems that hold a boundary, not about training a model. No authentication in the first four: users are plain names, which isolates data between them but proves nothing about who they are. Docassist is the exception, because a business needs staff and customers told apart, so it has one permission table, signed sessions and a tenant that comes from the host. One corpus of eight documents, one demo that has never run on hardware I could hold, and two businesses on one process, which is not the same as two hundred.</p>
       <p class="muted">Each of those is named again, in the place where it matters, in the case study that owns it.</p>
     </div>
   </section>
