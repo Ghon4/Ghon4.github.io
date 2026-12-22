@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ghoniem">
 <meta property="og:title" content="Contributions — Mohamed Ghoniem">
-<meta property="og:description" content="Fifteen changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, six open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
+<meta property="og:description" content="Seventeen changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, eight open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
 <meta property="og:url" content="https://ghon4.github.io/contributions/">
 <meta property="og:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 6 open, 8 projects.">
+<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 8 open, 9 projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contributions — Mohamed Ghoniem">
-<meta name="twitter:description" content="Fifteen changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, six open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
+<meta name="twitter:description" content="Seventeen changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, eight open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
 <meta name="twitter:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
-<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 6 open, 8 projects.">
+<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 8 open, 9 projects.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -69,8 +69,8 @@
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
       <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">4</strong><span>merged</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">6</strong><span>open upstream</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">8</strong><span>projects</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">8</strong><span>open upstream</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">9</strong><span>projects</span></button></li>
     </ul>
     <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
   </section>
@@ -224,6 +224,16 @@
         </div>
         <ol class="contrib-list">
         <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/pleiondev/flutter3d/pull/101" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A canary test fails on the reporter&#x27;s summary wording, not on the test itself</span>
+              <span class="contrib-desc">The scaffolded project&#x27;s widget test passed and the host test failed on the wording of the reporter&#x27;s summary line, which the beta channel changed; the assertion now accepts either summary, and the exit-code check above it already carried the same answer. No product change.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-20">20 Dec 2026</time><span class="contrib-ref">PR #101</span></span>
+          </a>
+        </li>
+        <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/pleiondev/flutter3d/pull/94" target="_blank" rel="noopener">
             <span class="contrib-status is-closed">Closed</span>
             <span class="contrib-main">
@@ -301,6 +311,26 @@
               <span class="contrib-desc">On Windows every variable name comes back in upper case, so SERVERPOD_PASSWORD_database arrived as the key DATABASE while the config looked up database, and loading the config threw a missing-password error for a variable the user had just set; a prefixed name that matches a known key without case is now restored to that key&#x27;s casing. Its checks are red on the project&#x27;s own Windows runner, where the Flutter setup fails before the tests run.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-13">13 Dec 2026</time><span class="contrib-ref">PR #6127</span></span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <section class="contrib-group reveal" aria-labelledby="c-pana">
+        <div class="contrib-group-head">
+          <span class="contrib-idx" aria-hidden="true">09</span>
+          <h2 class="contrib-project" id="c-pana"><a href="https://github.com/dart-lang/pana" target="_blank" rel="noopener">pana</a></h2>
+          <span class="contrib-repo">github.com/dart-lang/pana</span>
+        </div>
+        <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/dart-lang/pana/pull/1658" target="_blank" rel="noopener">
+            <span class="contrib-status is-open">Open</span>
+            <span class="contrib-main">
+              <span class="contrib-title">The license detector and its result type are exported from the public library</span>
+              <span class="contrib-desc">A license check needs the SPDX identifier of a license file, and the only way to reach it was importing pana&#x27;s private src path, which carries two lints and can break in any release. detectLicense and the Result it returns are now exported from package:pana/pana.dart and nothing else: the matcher, the corpus and the tokenizer stay internal.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-20">20 Dec 2026</time><span class="contrib-ref">PR #1658</span></span>
           </a>
         </li>
         </ol>
