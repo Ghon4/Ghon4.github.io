@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ghoniem">
 <meta property="og:title" content="Contributions — Mohamed Ghoniem">
-<meta property="og:description" content="Eighteen changes in other people's projects: six merged, in the LiveKit Flutter SDK, Very Good CLI, flutter_edge_ai and LeanCode Marionette, seven open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
+<meta property="og:description" content="Nineteen changes in other people's projects: seven merged, in the LiveKit Flutter SDK, Very Good CLI, flutter_edge_ai and LeanCode Marionette, seven open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
 <meta property="og:url" content="https://ghon4.github.io/contributions/">
 <meta property="og:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 6 merged, 7 open, 9 projects.">
+<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 7 merged, 7 open, 9 projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contributions — Mohamed Ghoniem">
-<meta name="twitter:description" content="Eighteen changes in other people's projects: six merged, in the LiveKit Flutter SDK, Very Good CLI, flutter_edge_ai and LeanCode Marionette, seven open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
+<meta name="twitter:description" content="Nineteen changes in other people's projects: seven merged, in the LiveKit Flutter SDK, Very Good CLI, flutter_edge_ai and LeanCode Marionette, seven open upstream, and five closed or shipped in a release. Each row links to the pull request or issue.">
 <meta name="twitter:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
-<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 6 merged, 7 open, 9 projects.">
+<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 7 merged, 7 open, 9 projects.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -68,7 +68,7 @@
     <h1 class="contrib-h1">Where my fixes landed</h1>
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
-      <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">6</strong><span>merged</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">7</strong><span>merged</span></button></li>
       <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">7</strong><span>open upstream</span></button></li>
       <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">9</strong><span>projects</span></button></li>
     </ul>
@@ -83,6 +83,16 @@
           <span class="contrib-repo">github.com/DenisovAV/flutter_edge_ai</span>
         </div>
         <ol class="contrib-list">
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/pull/1051" target="_blank" rel="noopener">
+            <span class="contrib-status is-merged">Merged</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A DeepSeek image with a short Base64 counts as no image at all</span>
+              <span class="contrib-desc">The DeepSeek prompt closes an image with a tag the validator never matched, so that branch was dead code: it looked for the closing tag with a different bracket, and a DeepSeek image was counted only by the bare Base64 fallback, which needs a run of a hundred characters or more, so a short image counted zero. The pattern now closes with the tag the prompt writes. Merged 22 Dec; the maintainer rebased his own follow-up #1049 on top and says both ship in the next core release.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-22">22 Dec 2026</time><span class="contrib-ref">PR #1051</span></span>
+          </a>
+        </li>
         <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/pull/1048" target="_blank" rel="noopener">
             <span class="contrib-status is-merged">Merged</span>
