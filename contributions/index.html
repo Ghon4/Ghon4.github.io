@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohamed Ghoniem">
 <meta property="og:title" content="Contributions — Mohamed Ghoniem">
-<meta property="og:description" content="Eleven changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and seven open upstream. Each row links to the pull request or issue.">
+<meta property="og:description" content="Ten changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and six open upstream. Each row links to the pull request or issue.">
 <meta property="og:url" content="https://ghon4.github.io/contributions/">
 <meta property="og:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 7 open, 8 projects.">
+<meta property="og:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 6 open, 8 projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contributions — Mohamed Ghoniem">
-<meta name="twitter:description" content="Eleven changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and seven open upstream. Each row links to the pull request or issue.">
+<meta name="twitter:description" content="Ten changes in other people's projects: four merged, in the LiveKit Flutter SDK, Very Good CLI and flutter_edge_ai, and six open upstream. Each row links to the pull request or issue.">
 <meta name="twitter:image" content="https://ghon4.github.io/assets/og-contributions.jpg">
-<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 7 open, 8 projects.">
+<meta name="twitter:image:alt" content="Contributions — Mohamed Ghoniem. 4 merged, 6 open, 8 projects.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -69,7 +69,7 @@
     <p class="contrib-lede">Changes I sent to other people's projects, grouped by project and newest first. Each row carries the status it has today and links straight to the pull request or issue.</p>
     <ul class="contrib-stats" id="contrib-stats" aria-label="Filter the list by status or project">
       <li><button type="button" class="contrib-filter" data-filter="merged" aria-pressed="false" aria-controls="contrib-list"><strong data-count="merged">4</strong><span>merged</span></button></li>
-      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">7</strong><span>open upstream</span></button></li>
+      <li><button type="button" class="contrib-filter" data-filter="open" aria-pressed="false" aria-controls="contrib-list"><strong data-count="open">6</strong><span>open upstream</span></button></li>
       <li><button type="button" class="contrib-filter" data-filter="projects" aria-pressed="false" aria-controls="contrib-list"><strong data-count="projects">8</strong><span>projects</span></button></li>
     </ul>
     <p class="sr-only" id="contrib-live" role="status" aria-live="polite"></p>
@@ -84,11 +84,21 @@
         </div>
         <ol class="contrib-list">
         <li class="contrib-item">
-          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/pull/1032" target="_blank" rel="noopener">
-            <span class="contrib-status is-open">Open</span>
+          <a class="contrib-row" href="https://pub.dev/packages/flutter_edge_ai_mediapipe/versions/1.4.0" target="_blank" rel="noopener">
+            <span class="contrib-status is-released">Released</span>
             <span class="contrib-main">
-              <span class="contrib-title">A turn too long for the blocking path is refused before it reaches the native call</span>
-              <span class="contrib-desc">The blocking path could still abort inside native code when a turn was too long for the model&#x27;s window, so the turn&#x27;s own text is measured with sizeInTokens before the call and a refusal ends as a context limit instead; the count covers the text of that turn only, not the history, images or the answer, so an overflow driven by history can still reach the native call.</span>
+              <span class="contrib-title">The Android fix for an over-long prompt ships in 1.3.3, and the iOS half follows in 1.4.0</span>
+              <span class="contrib-desc">An over-long prompt on Android ends as a context limit and the session keeps its history, from PR #1000, shipped in flutter_edge_ai_mediapipe 1.3.3 on 14 December. The iOS half arrived in 1.4.0 on 21 December, and the maintainer closed the tracking issue the same day, crediting the Android fix. Credited in the release, not counted as a second merged pull request.</span>
+            </span>
+            <span class="contrib-meta"><time datetime="2026-12-21">21 Dec 2026</time><span class="contrib-ref">mediapipe 1.4.0</span></span>
+          </a>
+        </li>
+        <li class="contrib-item">
+          <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/pull/1032" target="_blank" rel="noopener">
+            <span class="contrib-status is-closed">Closed</span>
+            <span class="contrib-main">
+              <span class="contrib-title">A guard on the blocking path, measured before the native call</span>
+              <span class="contrib-desc">The turn&#x27;s own text was measured with sizeInTokens before the blocking call, so a turn too long for the window would end as a context limit instead of reaching the engine. The maintainer then measured the iOS blocking call on a device: it throws a catchable error rather than aborting, and the Android arm was already fixed by #1000, so the guard would only turn a lossless refusal into a session rebuild. Closed unmerged by agreement, with the reasons in the thread.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-16">16 Dec 2026</time><span class="contrib-ref">PR #1032</span></span>
           </a>
@@ -105,10 +115,10 @@
         </li>
         <li class="contrib-item">
           <a class="contrib-row" href="https://github.com/DenisovAV/flutter_edge_ai/issues/882" target="_blank" rel="noopener">
-            <span class="contrib-status is-proposal">Proposal</span>
+            <span class="contrib-status is-closed">Closed</span>
             <span class="contrib-main">
               <span class="contrib-title">A generation that fails leaves the session refusing everything after it</span>
-              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it started as a design proposal on the issue; the pull requests above are the shape agreed there.</span>
+              <span class="contrib-desc">A turn too long for the model&#x27;s context window comes back empty and leaves the session wedged, and the fix needs the session rebuilt, so it started as a design proposal on the issue; #1000 is the shape it took, and the issue closed when the iOS half shipped in 1.4.0.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="contrib-ref">Issue #882</span></span>
           </a>
