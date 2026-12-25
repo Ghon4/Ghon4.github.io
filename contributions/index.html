@@ -118,7 +118,7 @@
             <span class="contrib-status is-closed">Closed</span>
             <span class="contrib-main">
               <span class="contrib-title">A guard the maintainer measured and closed, because the iOS fix had shipped</span>
-              <span class="contrib-desc">iOS was the open half of #882: its blocking call had no clone and no context-limit mapping, so the PR counted the turn with sizeInTokens before the native call. Denisov measured it on an iPhone 17 Pro instead: the blocking call throws a catchable error and the session survives, so the guard would only turn a lossless refusal into a context limit iOS never reports, and he asked for the PR to be closed rather than merged. The streaming half he found in the same run shipped in flutter_edge_ai_mediapipe 1.4.0, where an over-long input on iOS now ends as a ContextLimitException and keeps the session; since 2.0.0 that package has no LLM engine left, only the embedders, and his note says there is nothing left there to look at.</span>
+              <span class="contrib-desc">iOS was the open half of #882, so this guarded the blocking call; the maintainer measured it, found the call already throws and the session survives, and closed it at his request. The half that did break shipped fixed in 1.4.0.</span>
             </span>
             <span class="contrib-meta"><time datetime="2026-12-16">16 Dec 2026</time><span class="contrib-ref">PR #1032</span></span>
           </a>
